@@ -1,0 +1,404 @@
+[
+  {
+    "id": 1002,
+    "aegisName": "PORING",
+    "spriteKey": "poring",
+    "name": "Poring",
+    "level": 1,
+    "size": "Medium",
+    "element": "Water",
+    "elementLevel": 1,
+    "race": "Plant",
+    "hp": 55,
+    "atkMin": 7,
+    "atkMax": 11,
+    "def": 2,
+    "mdef": 5,
+    "flee": 5,
+    "hit": 6,
+    "baseExp": 20,
+    "jobExp": 16,
+    "zenyMin": 14,
+    "zenyMax": 30,
+    "speed": 1.5,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 909,
+        "rate": 0.7
+      },
+      {
+        "itemId": 512,
+        "rate": 0.25
+      },
+      {
+        "itemId": 501,
+        "rate": 0.18
+      },
+      {
+        "itemId": 938,
+        "rate": 0.14
+      },
+      {
+        "itemId": 4001,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1007,
+    "aegisName": "FABRE",
+    "spriteKey": "fabre",
+    "name": "Fabre",
+    "level": 2,
+    "size": "Small",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 72,
+    "atkMin": 9,
+    "atkMax": 14,
+    "def": 4,
+    "mdef": 0,
+    "flee": 7,
+    "hit": 8,
+    "baseExp": 26,
+    "jobExp": 21,
+    "zenyMin": 18,
+    "zenyMax": 38,
+    "speed": 1.7,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 915,
+        "rate": 0.6
+      },
+      {
+        "itemId": 705,
+        "rate": 0.22
+      },
+      {
+        "itemId": 501,
+        "rate": 0.2
+      },
+      {
+        "itemId": 2301,
+        "rate": 0.06
+      },
+      {
+        "itemId": 4003,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1113,
+    "aegisName": "DROPS",
+    "spriteKey": "drops",
+    "name": "Drops",
+    "level": 3,
+    "size": "Medium",
+    "element": "Fire",
+    "elementLevel": 1,
+    "race": "Plant",
+    "hp": 80,
+    "atkMin": 10,
+    "atkMax": 15,
+    "def": 3,
+    "mdef": 5,
+    "flee": 8,
+    "hit": 9,
+    "baseExp": 30,
+    "jobExp": 24,
+    "zenyMin": 22,
+    "zenyMax": 44,
+    "speed": 1.6,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 909,
+        "rate": 0.65
+      },
+      {
+        "itemId": 512,
+        "rate": 0.3
+      },
+      {
+        "itemId": 502,
+        "rate": 0.15
+      },
+      {
+        "itemId": 1010,
+        "rate": 0.14
+      }
+    ]
+  },
+  {
+    "id": 1063,
+    "aegisName": "LUNATIC",
+    "spriteKey": "lunatic",
+    "name": "Lunatic",
+    "level": 4,
+    "size": "Small",
+    "element": "Neutral",
+    "elementLevel": 3,
+    "race": "Brute",
+    "hp": 95,
+    "atkMin": 12,
+    "atkMax": 18,
+    "def": 4,
+    "mdef": 20,
+    "flee": 11,
+    "hit": 11,
+    "baseExp": 34,
+    "jobExp": 28,
+    "zenyMin": 26,
+    "zenyMax": 52,
+    "speed": 2.2,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 705,
+        "rate": 0.65
+      },
+      {
+        "itemId": 512,
+        "rate": 0.25
+      },
+      {
+        "itemId": 501,
+        "rate": 0.2
+      },
+      {
+        "itemId": 1201,
+        "rate": 0.08
+      },
+      {
+        "itemId": 4002,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1052,
+    "aegisName": "ROCKER",
+    "spriteKey": "rocker",
+    "name": "Rocker",
+    "level": 9,
+    "size": "Medium",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 190,
+    "atkMin": 18,
+    "atkMax": 27,
+    "def": 8,
+    "mdef": 10,
+    "flee": 15,
+    "hit": 16,
+    "baseExp": 72,
+    "jobExp": 58,
+    "zenyMin": 48,
+    "zenyMax": 90,
+    "speed": 2.3,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 705,
+        "rate": 0.6
+      },
+      {
+        "itemId": 1010,
+        "rate": 0.24
+      },
+      {
+        "itemId": 502,
+        "rate": 0.22
+      },
+      {
+        "itemId": 2401,
+        "rate": 0.07
+      },
+      {
+        "itemId": 4004,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1051,
+    "aegisName": "THIEF_BUG",
+    "spriteKey": "thiefbug",
+    "name": "Thief Bug",
+    "level": 12,
+    "size": "Small",
+    "element": "Shadow",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 290,
+    "atkMin": 24,
+    "atkMax": 36,
+    "def": 11,
+    "mdef": 5,
+    "flee": 20,
+    "hit": 22,
+    "baseExp": 115,
+    "jobExp": 90,
+    "zenyMin": 70,
+    "zenyMax": 135,
+    "speed": 2.5,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 998,
+        "rate": 0.45
+      },
+      {
+        "itemId": 1010,
+        "rate": 0.3
+      },
+      {
+        "itemId": 938,
+        "rate": 0.3
+      },
+      {
+        "itemId": 502,
+        "rate": 0.25
+      },
+      {
+        "itemId": 4005,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1014,
+    "aegisName": "SPORE",
+    "spriteKey": "spore",
+    "name": "Spore",
+    "level": 15,
+    "size": "Medium",
+    "element": "Water",
+    "elementLevel": 1,
+    "race": "Plant",
+    "hp": 380,
+    "atkMin": 30,
+    "atkMax": 44,
+    "def": 13,
+    "mdef": 15,
+    "flee": 22,
+    "hit": 26,
+    "baseExp": 155,
+    "jobExp": 120,
+    "zenyMin": 95,
+    "zenyMax": 175,
+    "speed": 1.9,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 921,
+        "rate": 0.65
+      },
+      {
+        "itemId": 717,
+        "rate": 0.22
+      },
+      {
+        "itemId": 985,
+        "rate": 0.18
+      },
+      {
+        "itemId": 503,
+        "rate": 0.2
+      }
+    ]
+  },
+  {
+    "id": 1031,
+    "aegisName": "POPORING",
+    "spriteKey": "poporing",
+    "name": "Poporing",
+    "level": 18,
+    "size": "Medium",
+    "element": "Poison",
+    "elementLevel": 1,
+    "race": "Plant",
+    "hp": 520,
+    "atkMin": 38,
+    "atkMax": 55,
+    "def": 15,
+    "mdef": 10,
+    "flee": 26,
+    "hit": 30,
+    "baseExp": 220,
+    "jobExp": 175,
+    "zenyMin": 140,
+    "zenyMax": 240,
+    "speed": 2,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 938,
+        "rate": 0.55
+      },
+      {
+        "itemId": 985,
+        "rate": 0.25
+      },
+      {
+        "itemId": 984,
+        "rate": 0.16
+      },
+      {
+        "itemId": 503,
+        "rate": 0.28
+      }
+    ]
+  },
+  {
+    "id": 1076,
+    "aegisName": "SKELETON",
+    "spriteKey": "skeleton",
+    "name": "Skeleton",
+    "level": 21,
+    "size": "Medium",
+    "element": "Undead",
+    "elementLevel": 1,
+    "race": "Undead",
+    "hp": 680,
+    "atkMin": 46,
+    "atkMax": 68,
+    "def": 18,
+    "mdef": 15,
+    "flee": 28,
+    "hit": 34,
+    "baseExp": 310,
+    "jobExp": 240,
+    "zenyMin": 180,
+    "zenyMax": 320,
+    "speed": 2.4,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 998,
+        "rate": 0.5
+      },
+      {
+        "itemId": 984,
+        "rate": 0.24
+      },
+      {
+        "itemId": 1104,
+        "rate": 0.12
+      },
+      {
+        "itemId": 503,
+        "rate": 0.3
+      },
+      {
+        "itemId": 4006,
+        "rate": 0.06
+      }
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "Novice",
+    "hpPerLv": 14,
+    "spPerLv": 4,
+    "baseAtk": 6,
+    "speed": 4.5,
+    "maxJobLv": 10,
+    "skills": [
+      "NV_FIRSTAID"
+    ],
+    "starterWeaponId": 1201
+  },
+  {
+    "id": "Swordsman",
+    "hpPerLv": 28,
+    "spPerLv": 6,
+    "baseAtk": 14,
+    "speed": 4.8,
+    "maxJobLv": 50,
+    "skills": [
+      "NV_FIRSTAID",
+      "SM_BASH",
+      "SM_PROVOKE",
+      "SM_ENDURE"
+    ],
+    "starterWeaponId": 1104
+  },
+  {
+    "id": "Mage",
+    "hpPerLv": 16,
+    "spPerLv": 14,
+    "baseAtk": 8,
+    "speed": 4.5,
+    "maxJobLv": 50,
+    "skills": [
+      "NV_FIRSTAID",
+      "MG_FIREBOLT",
+      "MG_FROSTDIVER",
+      "MG_LIGHTNINGBOLT"
+    ],
+    "starterWeaponId": 1601
+  },
+  {
+    "id": "Acolyte",
+    "hpPerLv": 20,
+    "spPerLv": 12,
+    "baseAtk": 10,
+    "speed": 4.6,
+    "maxJobLv": 50,
+    "skills": [
+      "NV_FIRSTAID",
+      "AL_HEAL",
+      "AL_HOLYLIGHT",
+      "AL_BLESSING"
+    ],
+    "starterWeaponId": 1601
+  },
+  {
+    "id": "Archer",
+    "hpPerLv": 19,
+    "spPerLv": 8,
+    "baseAtk": 12,
+    "speed": 4.9,
+    "maxJobLv": 50,
+    "skills": [
+      "NV_FIRSTAID",
+      "AC_DOUBLE",
+      "AC_SHOWER",
+      "AC_CONCENTRATION"
+    ],
+    "starterWeaponId": 1701
+  },
+  {
+    "id": "Thief",
+    "hpPerLv": 22,
+    "spPerLv": 7,
+    "baseAtk": 13,
+    "speed": 5.2,
+    "maxJobLv": 50,
+    "skills": [
+      "NV_FIRSTAID",
+      "TF_ENVENOM",
+      "TF_STEAL",
+      "TF_DODGE"
+    ],
+    "starterWeaponId": 1201
+  },
+  {
+    "id": "Merchant",
+    "hpPerLv": 24,
+    "spPerLv": 7,
+    "baseAtk": 14,
+    "speed": 4.7,
+    "maxJobLv": 50,
+    "skills": [
+      "NV_FIRSTAID",
+      "MC_MAMMONITE",
+      "MC_CARTREVOLUTION",
+      "MC_LOUD"
+    ],
+    "starterWeaponId": 1301
+  }
+]

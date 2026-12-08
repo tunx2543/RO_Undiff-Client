@@ -1,0 +1,58 @@
+[
+  {
+    "id": "quest_poring_hunt",
+    "title": "Prontera Field: Poring Watch",
+    "giverNpc": "Kafra Guide",
+    "targetMonsterId": 1002,
+    "targetMonsterName": "Poring",
+    "targetCount": 5,
+    "rewardZeny": 250,
+    "rewardBaseExp": 90,
+    "rewardJobExp": 70,
+    "rewardItemId": 501,
+    "rewardItemQty": 5,
+    "description": "Defeat 5 Porings on Prontera South Field to earn supply potions and Zeny."
+  },
+  {
+    "id": "quest_lunatic_watch",
+    "title": "Field Pest Control: Lunatics",
+    "giverNpc": "Kafra Guide",
+    "targetMonsterId": 1063,
+    "targetMonsterName": "Lunatic",
+    "targetCount": 5,
+    "rewardZeny": 400,
+    "rewardBaseExp": 180,
+    "rewardJobExp": 140,
+    "rewardItemId": 1010,
+    "rewardItemQty": 2,
+    "description": "Hunt 5 Lunatics around Prontera South Field for Phracon refine ores."
+  },
+  {
+    "id": "quest_culvert_bugs",
+    "title": "Prontera Culvert Extermination",
+    "giverNpc": "Kafra Employee",
+    "targetMonsterId": 1051,
+    "targetMonsterName": "Thief Bug",
+    "targetCount": 6,
+    "rewardZeny": 900,
+    "rewardBaseExp": 480,
+    "rewardJobExp": 360,
+    "rewardItemId": 502,
+    "rewardItemQty": 5,
+    "description": "Clear 6 aggressive Thief Bugs from Prontera Culvert F1."
+  },
+  {
+    "id": "quest_payon_skeletons",
+    "title": "Payon Cave Purification",
+    "giverNpc": "Job Master",
+    "targetMonsterId": 1076,
+    "targetMonsterName": "Skeleton",
+    "targetCount": 5,
+    "rewardZeny": 1800,
+    "rewardBaseExp": 1100,
+    "rewardJobExp": 820,
+    "rewardItemId": 984,
+    "rewardItemQty": 1,
+    "description": "Defeat 5 Undead Skeletons inside Payon Cave F1 to earn Oridecon."
+  }
+]

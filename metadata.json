@@ -1,0 +1,6 @@
+{
+  "name": "RO Un-Diff Client Archive & Patcher",
+  "description": "Browse, filter, and download un-diffed Ragnarok Online client executables (Ragexe, RagexeRE, Sakexe, XRay), NEMO-TH patcher, and inspect or apply .diff client patches.",
+  "requestFramePermissions": [],
+  "capabilities": []
+}

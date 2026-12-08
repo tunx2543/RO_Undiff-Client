@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-08T18:09:19.075Z",
+  "repository": "tunx2543/RO_Undiff-Client",
+  "recommendedMode": "pre-renewal",
+  "preservedMode": "renewal",
+  "summary": {
+    "totalOriginalFiles": 375,
+    "rarArchives": 325,
+    "zipArchivesValid": 44,
+    "misnamedRarWithZipExt": [
+      "Ragexe/2014/2014-10-22/2014-10-22bRagexe.zip"
+    ],
+    "diffScripts": 2,
+    "readmeDocs": 3,
+    "extractedPacketTables": [
+      "processed-assets/client-packets/packets_2015-10-29.txt",
+      "processed-assets/client-packets/packets_2016-02-03.txt",
+      "processed-assets/client-packets/packet_lengths_2016-12-26.txt"
+    ],
+    "originalGrfCount": 0,
+    "originalSprActCount": 0,
+    "originalGatGndRswCount": 0,
+    "originalServerSourceCount": 0
+  },
+  "clientEvidence": [
+    {
+      "source": "Sakexe/Hexed/README.md + .diff scripts (2009-06)",
+      "finding": "Documents PACKETVER 7 & 9 and eAthena Trunk 13293+ / Stable 14287+ compatibility.",
+      "modeImplication": "Classic Pre-Renewal server-client architecture."
+    },
+    {
+      "source": "Ragexe (2011-07 to 2014-12 archives)",
+      "finding": "Un-diffed Windows Ragexe client packs (RAR4/ZIP). Includes misnamed RAR4 file Ragexe/2014/2014-10-22/2014-10-22bRagexe.zip.",
+      "modeImplication": "Pre-Renewal / Classic main-line Ragexe client executables (Windows PE32)."
+    },
+    {
+      "source": "XRay/Readme.md & RagexeRE (2015–2016 packet length tables)",
+      "finding": "References packet_db_ver 23, rdata.grf, and includes 3 authentic RagexeRE packet length tables extracted into processed-assets/client-packets/.",
+      "modeImplication": "Preserves Renewal mode support as an explicit centralized server mode switch."
+    },
+    {
+      "source": "NEMO-TH.rar",
+      "finding": "Contains NEMO Patcher scripts (Addons/*.qs, Core/*.qs, CORE.dll) for patching Windows Ragexe binaries.",
+      "modeImplication": "Preserved intact for Windows desktop client patching/download."
+    }
+  ],
+  "provenance": {
+    "originalRepoAssets": "374 original client archives, diff scripts, NEMO-TH patcher, README docs, and 3 extracted RagexeRE packet length tables are preserved untouched in repo root and indexed by /api/catalog.",
+    "rathenaMechanicsAndDb": "Server combat formulas (Pre-Renewal % DEF vs Renewal diminishing DEF, Size Fix weapon-vs-size matrix, Element Lv1-4 table, Cast Time DEX/150 vs VCT+FCT, Weight 2000+STR*30, Novice -> 1st Jobs) align with official rAthena specifications.",
+    "browserVisualFallbacks": "Because the original repository contains zero GRF/SPR/ACT/GAT/GND/RSW binaries, processed-assets/ provides explicitly labeled fallback pixel-art sprites, maps, icons, and GAT grids.",
+    "userUploadOverrides": "Players can load authentic client .grf, .spr, .act, .gat, .gnd, .rsw, .bmp, and .tga assets directly in-browser via GRF & Binary Asset Loader (stored in IndexedDB)."
+  },
+  "formatMatrix": [
+    {
+      "format": "GRF (v0x200 / v0x300)",
+      "status": "Supported",
+      "notes": "Browser GRF parser (@chicowall/grf-loader + browser DataView shim) with DES + CP949/UTF-8 detection."
+    },
+    {
+      "format": "SPR / ACT / GAT / GND / RSW / BMP / TGA",
+      "status": "Supported",
+      "notes": "Native TypeScript parsers for sprite sheets, animations, walkability grids, and textures."
+    },
+    {
+      "format": "RagexeRE Packet Tables (.txt)",
+      "status": "Supported",
+      "notes": "Extracted from 2015–2016 RagexeRE archives into processed-assets/client-packets/."
+    },
+    {
+      "format": ".rar / .exe (Win32 PE)",
+      "status": "Preserved Archive Only",
+      "notes": "Proprietary RAR4 archives and Windows PE32 clients cannot execute inside a browser; preserved untouched for download & diff inspection."
+    },
+    {
+      "format": ".rsm (3D Scene Props)",
+      "status": "Unsupported in 2D Web Engine",
+      "notes": "2D PixiJS isometric renderer reports .rsm references in RSW metadata without 3D mesh rendering."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-08T18:09:19.076Z",
+  "assetSource": "generated-pixel-art-fallback (no original GRF/SPR/GAT in repository)",
+  "supportedFormats": [
+    "GRF (v0x200/v0x300 + DES + CP949)",
+    "SPR (v0x100-0x201)",
+    "ACT (v0x200-0x205)",
+    "GAT (v1.2)",
+    "GND (GRGN)",
+    "RSW (GRSW metadata)",
+    "BMP/TGA/PNG"
+  ],
+  "unsupportedFormats": [
+    {
+      "format": ".rar",
+      "reason": "Proprietary RAR archives (client .exe packs & NEMO-TH.rar) require local WinRAR/unrar extraction and Windows runtime; preserved for download."
+    },
+    {
+      "format": ".rsm",
+      "reason": "3D prop mesh format inside RSW scenes; 2D isometric PixiJS engine renders GAT/GND terrain while reporting .rsm props."
+    }
+  ]
+}
