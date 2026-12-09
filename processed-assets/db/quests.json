@@ -28,6 +28,20 @@
     "description": "Hunt 5 Lunatics around Prontera South Field for Phracon refine ores."
   },
   {
+    "id": "quest_peco_hunt",
+    "title": "South Field Runners: Peco Peco",
+    "giverNpc": "Kafra Guide",
+    "targetMonsterId": 1019,
+    "targetMonsterName": "Peco Peco",
+    "targetCount": 4,
+    "rewardZeny": 750,
+    "rewardBaseExp": 420,
+    "rewardJobExp": 320,
+    "rewardItemId": 601,
+    "rewardItemQty": 5,
+    "description": "Hunt 4 wild Peco Pecos on Prontera Field to earn Fly Wings and Zeny."
+  },
+  {
     "id": "quest_culvert_bugs",
     "title": "Prontera Culvert Extermination",
     "giverNpc": "Kafra Employee",
@@ -42,6 +56,20 @@
     "description": "Clear 6 aggressive Thief Bugs from Prontera Culvert F1."
   },
   {
+    "id": "quest_payon_forest_smokie",
+    "title": "Payon Forest Patrol: Smokies",
+    "giverNpc": "Kafra Ranger",
+    "targetMonsterId": 1056,
+    "targetMonsterName": "Smokie",
+    "targetCount": 6,
+    "rewardZeny": 1400,
+    "rewardBaseExp": 880,
+    "rewardJobExp": 680,
+    "rewardItemId": 504,
+    "rewardItemQty": 4,
+    "description": "Calm 6 mischievous Smokies in Payon Forest to earn White Potions."
+  },
+  {
     "id": "quest_payon_skeletons",
     "title": "Payon Cave Purification",
     "giverNpc": "Job Master",
@@ -54,5 +82,33 @@
     "rewardItemId": 984,
     "rewardItemQty": 1,
     "description": "Defeat 5 Undead Skeletons inside Payon Cave F1 to earn Oridecon."
+  },
+  {
+    "id": "quest_payon_munak",
+    "title": "Shrine Seal: Munaks & Sohees",
+    "giverNpc": "Kafra Ranger",
+    "targetMonsterId": 1026,
+    "targetMonsterName": "Munak",
+    "targetCount": 5,
+    "rewardZeny": 2600,
+    "rewardBaseExp": 1650,
+    "rewardJobExp": 1250,
+    "rewardItemId": 505,
+    "rewardItemQty": 4,
+    "description": "Subdue 5 Munaks inside Payon Cave F1 to receive Blue Potions."
+  },
+  {
+    "id": "quest_mvp_gtb",
+    "title": "Culvert Bounty: Golden Thief Bug",
+    "giverNpc": "Hollgrehenn",
+    "targetMonsterId": 1086,
+    "targetMonsterName": "Golden Thief Bug [MVP]",
+    "targetCount": 1,
+    "rewardZeny": 8000,
+    "rewardBaseExp": 4200,
+    "rewardJobExp": 3200,
+    "rewardItemId": 607,
+    "rewardItemQty": 2,
+    "description": "Slay the Golden Thief Bug MVP inside Prontera Culvert F1 for Yggdrasil Berries!"
   }
 ]

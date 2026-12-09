@@ -9,7 +9,9 @@ import {
   compoundCardIntoSlot,
   computeDerivedStats,
   computeInventoryWeight,
+  getMonsterRespawnDelayMs,
   getStatUpgradeCost,
+  pickSpacedSpawnPoint,
   promoteCharacterJob,
   removeItemFromInventory,
   updateQuestProgressOnKill,
@@ -135,42 +137,54 @@ export class ServerWorldManager {
   private createMapRuntime(mapDef: MapDef): MapRuntime {
     const monsters = new Map<string, LiveMonster>();
     let seq = 0;
+    const now = Date.now();
+    const avoidPoints: Array<{ x: number; y: number }> = [
+      mapDef.spawnPoint,
+      ...mapDef.portals.map((p) => ({ x: p.x, y: p.y })),
+    ];
 
     for (const sp of mapDef.spawns) {
       const def = this.monstersById.get(sp.monsterId);
       if (!def) continue;
+      const isBoss = def.name.includes('[MVP]') || def.name.includes('[Mini-Boss]');
+
       for (let i = 0; i < sp.count; i++) {
-        let sx = Math.floor((sp.area.minX + sp.area.maxX) / 2);
-        let sy = Math.floor((sp.area.minY + sp.area.maxY) / 2);
-        for (let attempt = 0; attempt < 35; attempt++) {
-          const rx = sp.area.minX + Math.floor(Math.random() * (sp.area.maxX - sp.area.minX + 1));
-          const ry = sp.area.minY + Math.floor(Math.random() * (sp.area.maxY - sp.area.minY + 1));
-          if (this.isWalkable(mapDef.id, rx, ry)) {
-            sx = rx;
-            sy = ry;
-            break;
-          }
-        }
+        const occupied = Array.from(monsters.values())
+          .filter((m) => m.alive)
+          .map((m) => ({ x: m.x, y: m.y }));
+        const pt = pickSpacedSpawnPoint({
+          area: sp.area,
+          mapWidth: mapDef.width,
+          mapHeight: mapDef.height,
+          isWalkable: (tx, ty) => this.isWalkable(mapDef.id, tx, ty),
+          occupied,
+          avoid: avoidPoints,
+          minMobSpacing: 4.3,
+          minAvoidSpacing: 4.5,
+        });
+
+        const startAlive = isBoss ? Math.random() < 0.6 : Math.random() < 0.72;
         const uid = `${mapDef.id}_mob_${seq++}`;
         monsters.set(uid, {
           uid,
           def,
-          x: sx + 0.5,
-          y: sy + 0.5,
-          homeX: sx + 0.5,
-          homeY: sy + 0.5,
+          x: pt.x,
+          y: pt.y,
+          homeX: pt.x,
+          homeY: pt.y,
+          spawnArea: { ...sp.area },
           hp: def.hp,
           maxHp: def.hp,
-          alive: true,
-          respawnAt: 0,
+          alive: startAlive,
+          respawnAt: startAlive ? 0 : now + 2000 + Math.round(Math.random() * 14000),
           aggro: false,
           targetCharId: null,
           state: 'idle',
           animTimer: 0,
-          nextMoveAt: Date.now() + 800 + Math.random() * 2000,
+          nextMoveAt: now + 900 + Math.random() * 2800,
           nextAttackAt: 0,
-          targetX: sx + 0.5,
-          targetY: sy + 0.5,
+          targetX: pt.x,
+          targetY: pt.y,
           facingLeft: Math.random() > 0.5,
         });
       }
@@ -484,6 +498,9 @@ export class ServerWorldManager {
         type: 'combat:hit',
         attackerCharId: char.id,
         attackerSocketId: socketId,
+        attackerX: char.x,
+        attackerY: char.y,
+        attackerJob: char.job,
         mobUid: mob.uid,
         x: mob.x,
         y: mob.y,
@@ -492,7 +509,9 @@ export class ServerWorldManager {
         isDouble: false,
         isMiss: true,
         elemMultiplier: 1,
+        skillId: skill?.id,
         skillName: skill?.name,
+        skillElement: skill?.element,
         mobHp: mob.hp,
         mobMaxHp: mob.maxHp,
         alive: mob.alive,
@@ -510,7 +529,7 @@ export class ServerWorldManager {
       mob.alive = false;
       mob.aggro = false;
       mob.targetCharId = null;
-      mob.respawnAt = Date.now() + 7000;
+      mob.respawnAt = Date.now() + getMonsterRespawnDelayMs(mob.def);
 
       // Server-computed EXP (with party bonus) & Zeny
       const partyBonus = this.getPartyExpMultiplier(char);
@@ -593,6 +612,9 @@ export class ServerWorldManager {
         type: 'combat:hit',
         attackerCharId: char.id,
         attackerSocketId: socketId,
+        attackerX: char.x,
+        attackerY: char.y,
+        attackerJob: char.job,
         mobUid: mob.uid,
         x: mob.x,
         y: mob.y,
@@ -601,7 +623,9 @@ export class ServerWorldManager {
         isDouble: res.isDouble,
         isMiss: false,
         elemMultiplier: res.elemMultiplier,
+        skillId: skill?.id,
         skillName: skill?.name,
+        skillElement: skill?.element,
         mobHp: 0,
         mobMaxHp: mob.maxHp,
         alive: false,
@@ -627,6 +651,9 @@ export class ServerWorldManager {
         type: 'combat:hit',
         attackerCharId: char.id,
         attackerSocketId: socketId,
+        attackerX: char.x,
+        attackerY: char.y,
+        attackerJob: char.job,
         mobUid: mob.uid,
         x: mob.x,
         y: mob.y,
@@ -635,7 +662,9 @@ export class ServerWorldManager {
         isDouble: res.isDouble,
         isMiss: false,
         elemMultiplier: res.elemMultiplier,
+        skillId: skill?.id,
         skillName: skill?.name,
+        skillElement: skill?.element,
         mobHp: mob.hp,
         mobMaxHp: mob.maxHp,
         alive: true,
@@ -732,7 +761,9 @@ export class ServerWorldManager {
       this.sink.broadcastToMap(char.mapId, {
         type: 'combat:casting',
         charId: char.id,
+        skillId: skill.id,
         skillName: skill.name,
+        element: skill.element || 'Neutral',
         castMs,
         x: char.x,
         y: char.y,
@@ -797,6 +828,7 @@ export class ServerWorldManager {
         y: char.y - 1.3,
         text: skill.name.toUpperCase(),
         color: '#fbbf24',
+        fxKind: 'buff',
       });
       this.syncCharToOwner(socketId, char, `Buff active: ${skill.name}.`);
       return;
@@ -831,6 +863,7 @@ export class ServerWorldManager {
         y: char.y - 1.2,
         text: `+${healAmt} HP`,
         color: '#34d399',
+        fxKind: 'heal',
       });
       this.syncCharToOwner(socketId, char, `Cast ${skill.name}, restored ${healAmt} HP.`);
       return;
@@ -851,6 +884,16 @@ export class ServerWorldManager {
       }
       char.sp -= skill.spCost;
       cdMap.set(skill.id, now + skill.cooldownMs);
+      this.sink.broadcastToMap(char.mapId, {
+        type: 'combat:popup',
+        x: char.x,
+        y: char.y,
+        text: skill.name.toUpperCase(),
+        color: skill.element === 'Fire' ? '#fb923c' : '#fde047',
+        fxKind: 'aoe',
+        skillId: skill.id,
+        element: skill.element || 'Neutral',
+      });
       for (const m of nearby) {
         this.applyAttackResolution(socketId, char, m, skill);
       }
@@ -963,15 +1006,163 @@ export class ServerWorldManager {
       if (!item || item.type !== 'consumable' || char.hp <= 0) return;
       const slot = char.inventory.find((s) => s.itemId === payload.itemId);
       if (!slot || slot.qty < 1) return;
+
+      if (item.consumableAction === 'teleport_random') {
+        const mapDef = this.mapsById.get(char.mapId);
+        if (!mapDef) return;
+        let rx = char.x;
+        let ry = char.y;
+        for (let attempt = 0; attempt < 50; attempt++) {
+          const tx = 2 + Math.floor(Math.random() * Math.max(1, mapDef.width - 4));
+          const ty = 2 + Math.floor(Math.random() * Math.max(1, mapDef.height - 4));
+          if (this.isWalkable(char.mapId, tx, ty)) {
+            rx = tx + 0.5;
+            ry = ty + 0.5;
+            break;
+          }
+        }
+        char.x = Number(rx.toFixed(2));
+        char.y = Number(ry.toFixed(2));
+        char.inventory = removeItemFromInventory(char.inventory, payload.itemId, 1);
+        this.sink.persistCharacter(char);
+        this.sink.broadcastToMap(
+          char.mapId,
+          {
+            type: 'player:moved',
+            socketId,
+            charId: char.id,
+            x: char.x,
+            y: char.y,
+            direction: char.direction,
+            facingLeft: active.runtime.facingLeft,
+            hp: char.hp,
+            maxHp: char.maxHp,
+          },
+          socketId
+        );
+        this.syncCharToOwner(socketId, char, `Used ${item.name}! Teleported randomly.`);
+        return;
+      }
+
+      if (item.consumableAction === 'teleport_save') {
+        const prevMap = char.mapId;
+        const targetMap = char.saveMapId || 'prontera';
+        const destDef = this.mapsById.get(targetMap);
+        let destX = char.saveX || destDef?.spawnPoint.x || 23;
+        let destY = char.saveY || destDef?.spawnPoint.y || 14;
+        if (!this.isWalkable(targetMap, destX, destY) && destDef) {
+          destX = destDef.spawnPoint.x;
+          destY = destDef.spawnPoint.y;
+        }
+        char.inventory = removeItemFromInventory(char.inventory, payload.itemId, 1);
+        char.mapId = targetMap;
+        char.x = destX;
+        char.y = destY;
+        this.sink.persistCharacter(char);
+
+        if (prevMap !== targetMap) {
+          this.sink.broadcastToMap(
+            prevMap,
+            { type: 'player:left', socketId, charId: char.id },
+            socketId
+          );
+          active.runtime.mapId = targetMap;
+          const newRt = this.mapRuntimes.get(targetMap);
+          this.sink.sendToSocket(socketId, {
+            type: 'map:warped',
+            mapId: targetMap,
+            character: char,
+            players: this.getRoomPlayers(targetMap, socketId),
+            mobs: newRt ? this.serializeMobs(newRt) : [],
+            drops: newRt ? Array.from(newRt.drops.values()) : [],
+            eventMessage: `Used ${item.name}! Returned to ${destDef?.name || targetMap}.`,
+          });
+          this.sink.broadcastToMap(
+            targetMap,
+            {
+              type: 'player:joined',
+              player: this.toRemotePlayer(socketId, char, active.runtime.facingLeft),
+            },
+            socketId
+          );
+        } else {
+          this.sink.broadcastToMap(
+            char.mapId,
+            {
+              type: 'player:moved',
+              socketId,
+              charId: char.id,
+              x: char.x,
+              y: char.y,
+              direction: char.direction,
+              facingLeft: active.runtime.facingLeft,
+              hp: char.hp,
+              maxHp: char.maxHp,
+            },
+            socketId
+          );
+          this.syncCharToOwner(socketId, char, `Used ${item.name}! Returned to Save Point.`);
+        }
+        return;
+      }
+
+      if (item.consumableAction === 'buff' && item.buffStats) {
+        const durationMs = item.buffStats.durationMs || 60000;
+        const list = this.getLiveBuffs(char.id).filter((b) => b.id !== `item_${item.id}`);
+        list.push({
+          id: `item_${item.id}`,
+          name: item.name,
+          expiresAt: Date.now() + durationMs,
+          str: item.buffStats.str,
+          agi: item.buffStats.agi,
+          vit: item.buffStats.vit,
+          int: item.buffStats.int,
+          dex: item.buffStats.dex,
+          luk: item.buffStats.luk,
+          atk: item.buffStats.atk,
+          def: item.buffStats.def,
+          flee: item.buffStats.flee,
+          crit: item.buffStats.crit,
+          aspdBonus: item.buffStats.aspdBonus,
+        });
+        this.buffsByChar.set(char.id, list);
+        char.inventory = removeItemFromInventory(char.inventory, payload.itemId, 1);
+        this.sink.persistCharacter(char);
+        this.sink.broadcastToMap(char.mapId, {
+          type: 'combat:popup',
+          x: char.x,
+          y: char.y - 1.3,
+          text: item.name.toUpperCase(),
+          color: '#fbbf24',
+          fxKind: 'buff',
+        });
+        this.syncCharToOwner(
+          socketId,
+          char,
+          `Used ${item.name} (${Math.round(durationMs / 1000)}s)!`
+        );
+        return;
+      }
+
       const derived = this.getCharDerived(char);
-      char.hp = Math.min(derived.maxHp, char.hp + (item.healHp || 30));
-      char.sp = Math.min(derived.maxSp, char.sp + (item.healSp || 0));
+      const hpGain = item.healHp ?? (item.healSp ? 0 : 30);
+      const spGain = item.healSp ?? 0;
+      char.hp = Math.min(derived.maxHp, char.hp + hpGain);
+      char.sp = Math.min(derived.maxSp, char.sp + spGain);
       char.inventory = removeItemFromInventory(char.inventory, payload.itemId, 1);
       this.sink.persistCharacter(char);
+      this.sink.broadcastToMap(char.mapId, {
+        type: 'combat:popup',
+        x: char.x,
+        y: char.y - 1.1,
+        text: hpGain > 0 ? `+${hpGain} HP` : `+${spGain} SP`,
+        color: hpGain > 0 ? '#34d399' : '#60a5fa',
+        fxKind: 'heal',
+      });
       this.syncCharToOwner(
         socketId,
         char,
-        `Used ${item.name} (+${item.healHp || 30} HP${item.healSp ? `, +${item.healSp} SP` : ''}).`
+        `Used ${item.name} (${[hpGain ? `+${hpGain} HP` : '', spGain ? `+${spGain} SP` : ''].filter(Boolean).join(', ')}).`
       );
     } else if (action === 'equip' && payload.itemId) {
       const item = this.itemsById.get(payload.itemId);
@@ -1421,13 +1612,41 @@ export class ServerWorldManager {
       for (const mob of rt.monsters.values()) {
         if (!mob.alive) {
           if (now >= mob.respawnAt) {
+            const area = mob.spawnArea || {
+              minX: 4,
+              maxX: rt.mapDef.width - 5,
+              minY: 4,
+              maxY: rt.mapDef.height - 5,
+            };
+            const occupied = Array.from(rt.monsters.values())
+              .filter((other) => other.uid !== mob.uid && other.alive)
+              .map((other) => ({ x: other.x, y: other.y }));
+            const avoid = [
+              ...activePlayersOnMap.map((p) => ({ x: p.char.x, y: p.char.y })),
+              ...rt.mapDef.portals.map((p) => ({ x: p.x, y: p.y })),
+            ];
+            const pt = pickSpacedSpawnPoint({
+              area,
+              mapWidth: rt.mapDef.width,
+              mapHeight: rt.mapDef.height,
+              isWalkable: (tx, ty) => this.isWalkable(mapId, tx, ty),
+              occupied,
+              avoid,
+              minMobSpacing: 4.3,
+              minAvoidSpacing: 4.2,
+            });
             mob.alive = true;
             mob.hp = mob.maxHp;
-            mob.x = mob.homeX;
-            mob.y = mob.homeY;
+            mob.x = pt.x;
+            mob.y = pt.y;
+            mob.homeX = pt.x;
+            mob.homeY = pt.y;
+            mob.targetX = pt.x;
+            mob.targetY = pt.y;
             mob.aggro = false;
             mob.targetCharId = null;
             mob.state = 'idle';
+            mob.nextMoveAt = now + 1400 + Math.random() * 2600;
           }
           continue;
         }
@@ -1507,14 +1726,25 @@ export class ServerWorldManager {
           }
         } else {
           if (now >= mob.nextMoveAt) {
-            mob.nextMoveAt = now + 2200 + Math.random() * 2800;
-            const angle = Math.random() * Math.PI * 2;
-            const dist = 1.5 + Math.random() * 2.5;
-            const tx = mob.homeX + Math.cos(angle) * dist;
-            const ty = mob.homeY + Math.sin(angle) * dist;
-            if (this.isWalkable(mapId, tx, ty)) {
-              mob.targetX = tx;
-              mob.targetY = ty;
+            mob.nextMoveAt = now + 2600 + Math.random() * 3400;
+            for (let attempt = 0; attempt < 6; attempt++) {
+              const angle = Math.random() * Math.PI * 2;
+              const dist = 2.0 + Math.random() * 4.2;
+              const tx = mob.homeX + Math.cos(angle) * dist;
+              const ty = mob.homeY + Math.sin(angle) * dist;
+              if (!this.isWalkable(mapId, tx, ty)) continue;
+              let tooClose = false;
+              for (const other of rt.monsters.values()) {
+                if (other.uid !== mob.uid && other.alive && Math.hypot(other.x - tx, other.y - ty) < 2.9) {
+                  tooClose = true;
+                  break;
+                }
+              }
+              if (!tooClose) {
+                mob.targetX = tx;
+                mob.targetY = ty;
+                break;
+              }
             }
           }
           const dx = mob.targetX - mob.x;

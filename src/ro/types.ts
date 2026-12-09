@@ -7,7 +7,7 @@ export type JobClass =
   | 'Thief'
   | 'Merchant';
 
-export type MapId = 'prt_fild08' | 'prontera' | 'prt_sewb1' | 'pay_dun00';
+export type MapId = 'prt_fild08' | 'prontera' | 'prt_sewb1' | 'pay_fild01' | 'pay_dun00';
 export type GameScreen = 'LOGIN' | 'CHAR_SELECT' | 'PLAYING' | 'ARCHIVE_TOOL';
 export type ServerMode = 'pre-renewal' | 'renewal';
 
@@ -35,7 +35,16 @@ export type MonsterRace =
   | 'Angel'
   | 'Dragon';
 
-export type WeaponType = 'Fist' | 'Dagger' | '1hSword' | 'Staff' | 'Bow' | 'Axe';
+export type WeaponType =
+  | 'Fist'
+  | 'Dagger'
+  | '1hSword'
+  | 'Staff'
+  | 'Bow'
+  | 'Axe'
+  | 'Spear'
+  | 'Mace'
+  | 'Katar';
 
 export interface AccountProfile {
   id: string;
@@ -95,6 +104,7 @@ export interface ActiveBuffSnapshot {
   mdef?: number;
   flee?: number;
   crit?: number;
+  aspdBonus?: number;
 }
 
 export interface QuestProgressState {
@@ -156,6 +166,16 @@ export interface ItemDef {
   priceSell: number;
   healHp?: number;
   healSp?: number;
+  consumableAction?: 'teleport_random' | 'teleport_save' | 'buff';
+  buffStats?: Partial<CharacterStats> & {
+    atk?: number;
+    def?: number;
+    mdef?: number;
+    flee?: number;
+    crit?: number;
+    aspdBonus?: number;
+    durationMs?: number;
+  };
   atk?: number;
   matk?: number;
   def?: number;
@@ -174,6 +194,8 @@ export interface ItemDef {
   jobs?: JobClass[];
   description: string;
   icon: string;
+  collectionArt?: string;
+  cardArt?: string;
 }
 
 export interface MonsterDropDef {
@@ -190,7 +212,43 @@ export type MonsterSpriteKey =
   | 'thiefbug'
   | 'spore'
   | 'poporing'
-  | 'skeleton';
+  | 'skeleton'
+  | 'willow'
+  | 'pupa'
+  | 'creamy'
+  | 'condor'
+  | 'pecopeco'
+  | 'savagebabe'
+  | 'hornet'
+  | 'steelchonchon'
+  | 'smokie'
+  | 'yoyo'
+  | 'ambernite'
+  | 'mandragora'
+  | 'eclipse'
+  | 'vocal'
+  | 'mastering'
+  | 'ghostring'
+  | 'familiar'
+  | 'zombie'
+  | 'munak'
+  | 'bongun'
+  | 'soldierskel'
+  | 'archerskel'
+  | 'ninetail'
+  | 'sohee'
+  | 'goldenthiefbug'
+  | 'drainliar'
+  | 'whisper'
+  | 'orcwarrior'
+  | 'baphometjr'
+  | 'isis'
+  | 'moonlight'
+  | 'baphomet'
+  | 'marin'
+  | 'chonchon'
+  | 'poisonspore'
+  | 'elderwillow';
 
 export interface MonsterDef {
   id: number;
@@ -240,10 +298,14 @@ export interface SkillDef {
     durationMs?: number;
   };
   description: string;
+  skillIdNum?: number;
+  icon?: string;
 }
 
 export interface JobDef {
   id: JobClass;
+  jobIdNum?: number;
+  icon?: string;
   hpPerLv: number;
   spPerLv: number;
   baseAtk: number;
@@ -298,10 +360,12 @@ export interface MapDef {
   id: MapId;
   name: string;
   bgmLabel: string;
+  bgmTrack?: string;
   bgmTheme: 'town' | 'field' | 'dungeon';
   width: number;
   height: number;
   background: string;
+  minimap?: string;
   gatCells: number[];
   spawnPoint: { x: number; y: number };
   portals: MapPortal[];
@@ -393,6 +457,7 @@ export interface LiveMonster {
   y: number;
   homeX: number;
   homeY: number;
+  spawnArea?: { minX: number; maxX: number; minY: number; maxY: number };
   hp: number;
   maxHp: number;
   alive: boolean;

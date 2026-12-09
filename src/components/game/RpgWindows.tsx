@@ -62,8 +62,10 @@ const EQUIP_SLOTS: Array<{ key: keyof EquipmentLoadout; label: string }> = [
   { key: 'weapon', label: 'Weapon' },
   { key: 'armor', label: 'Armor' },
   { key: 'headgear', label: 'Headgear' },
-  { key: 'accessory', label: 'Footgear / Acc' },
+  { key: 'accessory', label: 'Shield / Foot / Acc' },
 ];
+
+type BagTab = 'all' | 'equip' | 'consumable' | 'card' | 'loot';
 
 export const InventoryWindow: React.FC<InventoryWindowProps> = ({
   character,
@@ -74,6 +76,7 @@ export const InventoryWindow: React.FC<InventoryWindowProps> = ({
   onUnequipSlot,
   onDiscardItem,
 }) => {
+  const [bagTab, setBagTab] = React.useState<BagTab>('all');
   const refines = character.equipmentRefine || { weapon: 0, armor: 0, headgear: 0, accessory: 0 };
   const cardsMap = character.equipmentCards || {
     weapon: [],
@@ -84,6 +87,15 @@ export const InventoryWindow: React.FC<InventoryWindowProps> = ({
   const currentWeight = computeInventoryWeight(character, itemsById);
   const maxWeight = 2000 + character.stats.str * 30;
   const weightPct = Math.min(100, Math.round((currentWeight / Math.max(1, maxWeight)) * 100));
+  const filteredInventory = character.inventory.filter((slot) => {
+    if (bagTab === 'all') return true;
+    const item = itemsById.get(slot.itemId);
+    if (!item) return false;
+    if (bagTab === 'equip') return Boolean(item.slot);
+    if (bagTab === 'consumable') return item.type === 'consumable';
+    if (bagTab === 'card') return item.type === 'card';
+    return item.type === 'etc' || item.type === 'ore';
+  });
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-4">
@@ -189,16 +201,44 @@ export const InventoryWindow: React.FC<InventoryWindowProps> = ({
 
           {/* Bag Items */}
           <div className="space-y-2.5 md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Backpack Items
-            </h3>
-            {character.inventory.length === 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Backpack Items
+              </h3>
+              <div className="flex flex-wrap gap-1">
+                {(
+                  [
+                    ['all', 'All'],
+                    ['consumable', 'Usable'],
+                    ['equip', 'Equip'],
+                    ['card', 'Cards'],
+                    ['loot', 'Loot/Ore'],
+                  ] as Array<[BagTab, string]>
+                ).map(([tabKey, tabLabel]) => (
+                  <button
+                    key={tabKey}
+                    type="button"
+                    onClick={() => setBagTab(tabKey)}
+                    className={`rounded px-2 py-1 text-[11px] font-semibold transition ${
+                      bagTab === tabKey
+                        ? 'bg-amber-500 text-slate-950'
+                        : 'border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400'
+                    }`}
+                  >
+                    {tabLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {filteredInventory.length === 0 ? (
               <div className="rounded-lg border border-dashed border-slate-800 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
-                Your backpack is empty. Defeat monsters to collect loot, ores, and cards!
+                {character.inventory.length === 0
+                  ? 'Your backpack is empty. Defeat monsters to collect loot, ores, and cards!'
+                  : 'No items match this category.'}
               </div>
             ) : (
               <div className="space-y-2">
-                {character.inventory.map((slot) => {
+                {filteredInventory.map((slot) => {
                   const item = itemsById.get(slot.itemId);
                   if (!item) return null;
                   const canEquip =
@@ -539,8 +579,19 @@ interface NpcDialogWindowProps {
 }
 
 const SHOP_ITEM_IDS = [
-  501, 502, 503, 512, 1201, 1104, 1601, 1701, 1301, 2301, 2401, 2208, 1010, 984, 985,
+  // Consumables & Supplies
+  501, 502, 503, 504, 505, 506, 512, 578, 518, 601, 602, 656,
+  // Weapons (Dagger, Sword, Spear, Staff, Bow, Katar, Mace, Axe)
+  1201, 1207, 1216, 1104, 1116, 1155, 1163, 1407, 1410, 1601, 1610, 1616,
+  1701, 1710, 1714, 1250, 1254, 1510, 1516, 1301, 1351, 1360,
+  // Armor, Shields, Headgear, Footgear & Accessories
+  2101, 2102, 2301, 2307, 2321, 2335, 2314, 2316, 2208, 2214, 2285, 2230, 2228,
+  2401, 2405, 2607, 2608, 2601, 2602,
+  // Ores & Catalysts
+  1010, 984, 985, 611, 717,
 ];
+
+type ShopCategory = 'all' | 'supplies' | 'weapons' | 'gear' | 'ores';
 
 const FIRST_JOB_OPTIONS: Array<{ job: Exclude<JobClass, 'Novice'>; desc: string }> = [
   {
@@ -586,9 +637,17 @@ export const NpcDialogWindow: React.FC<NpcDialogWindowProps> = ({
   onRefineSlot,
   onCompoundCard,
 }) => {
-  const shopItems = SHOP_ITEM_IDS.map((id) => itemsById.get(id)).filter(
-    (it): it is ItemDef => Boolean(it)
-  );
+  const [shopCategory, setShopCategory] = React.useState<ShopCategory>('all');
+  const shopItems = SHOP_ITEM_IDS.map((id) => itemsById.get(id))
+    .filter((it): it is ItemDef => Boolean(it))
+    .filter((it) => {
+      if (shopCategory === 'all') return true;
+      if (shopCategory === 'supplies') return it.type === 'consumable';
+      if (shopCategory === 'weapons') return it.type === 'weapon';
+      if (shopCategory === 'gear')
+        return it.type === 'armor' || it.type === 'headgear' || it.type === 'accessory';
+      return it.type === 'ore' || it.type === 'etc';
+    });
   const canJobChange = character.job === 'Novice' && character.jobLevel >= 10;
   const refines = character.equipmentRefine || { weapon: 0, armor: 0, headgear: 0, accessory: 0 };
   const cardsMap = character.equipmentCards || {
@@ -756,9 +815,43 @@ export const NpcDialogWindow: React.FC<NpcDialogWindowProps> = ({
                   <Coins className="h-3.5 w-3.5" />
                   Buy Supplies, Gear &amp; Ores
                 </h3>
+                <div className="flex flex-wrap gap-1">
+                  {(
+                    [
+                      ['all', 'All'],
+                      ['supplies', 'Supplies'],
+                      ['weapons', 'Weapons'],
+                      ['gear', 'Gear'],
+                      ['ores', 'Ores'],
+                    ] as Array<[ShopCategory, string]>
+                  ).map(([catKey, catLabel]) => (
+                    <button
+                      key={catKey}
+                      type="button"
+                      onClick={() => setShopCategory(catKey)}
+                      className={`rounded px-2 py-1 text-[11px] font-semibold transition ${
+                        shopCategory === catKey
+                          ? 'bg-amber-500 text-slate-950'
+                          : 'border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400'
+                      }`}
+                    >
+                      {catLabel}
+                    </button>
+                  ))}
+                </div>
                 <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
                   {shopItems.map((it) => {
                     const affordable = character.zeny >= it.priceBuy;
+                    const statSummary = [
+                      it.atk ? `ATK+${it.atk}` : '',
+                      it.matk ? `MATK+${it.matk}` : '',
+                      it.def ? `DEF+${it.def}` : '',
+                      it.mdef ? `MDEF+${it.mdef}` : '',
+                      it.healHp ? `HP+${it.healHp}` : '',
+                      it.healSp ? `SP+${it.healSp}` : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ');
                     return (
                       <div
                         key={it.id}
@@ -774,8 +867,13 @@ export const NpcDialogWindow: React.FC<NpcDialogWindowProps> = ({
                             <div className="truncate text-xs font-semibold text-slate-100">
                               {it.name}
                             </div>
-                            <div className="font-mono text-[11px] text-amber-400 tabular-nums">
+                            <div className="truncate font-mono text-[11px] text-amber-400 tabular-nums">
                               {it.priceBuy.toLocaleString()} Z
+                              {statSummary ? (
+                                <span className="ml-1.5 text-[10px] text-slate-400">
+                                  · {statSummary}
+                                </span>
+                              ) : null}
                             </div>
                           </div>
                         </div>

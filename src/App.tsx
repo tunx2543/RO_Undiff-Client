@@ -421,6 +421,15 @@ export function App() {
             worldBridgeRef.current?.pushServerEvent(pkt as unknown as ServerWorldVisualEvent);
           } else if (pkt.type === 'char:sync' && pkt.character) {
             const synced = pkt.character;
+            const prevChar = activeCharRef.current;
+            if (
+              prevChar &&
+              prevChar.mapId === synced.mapId &&
+              Math.hypot(synced.x - prevChar.x, synced.y - prevChar.y) > 2.5
+            ) {
+              worldBridgeRef.current?.syncPlayerCoords(synced.x, synced.y);
+              soundFx.playWarp();
+            }
             setActiveChar(synced);
             setCharacters((prev) => prev.map((c) => (c.id === synced.id ? synced : c)));
             if (Array.isArray(pkt.buffs)) {
@@ -429,6 +438,11 @@ export function App() {
             if (pkt.eventMessage) {
               if (pkt.eventMessage.includes('Level Up!')) {
                 soundFx.playLevelUp();
+                worldBridgeRef.current?.pushServerEvent({
+                  type: 'combat:levelup',
+                  x: synced.x,
+                  y: synced.y,
+                });
               }
               logEvent(pkt.eventMessage);
             }
@@ -886,6 +900,11 @@ export function App() {
           nextChar.hp = derived.maxHp;
           nextChar.sp = derived.maxSp;
           soundFx.playLevelUp();
+          worldBridgeRef.current?.pushServerEvent({
+            type: 'combat:levelup',
+            x: nextChar.x,
+            y: nextChar.y,
+          });
           logEvent(
             `Level Up! Base Lv.${nextChar.baseLevel} · Job Lv.${nextChar.jobLevel} (HP/SP restored)`
           );
@@ -949,39 +968,151 @@ export function App() {
       const item = itemsById.get(itemId);
       if (!item || item.type !== 'consumable') return;
       if (authoritativeOnline) {
-        soundFx.playHeal();
+        if (item.consumableAction === 'teleport_random' || item.consumableAction === 'teleport_save') {
+          soundFx.playWarp();
+        } else {
+          soundFx.playHeal();
+        }
         sendWs({ type: 'item:action', action: 'use', itemId });
         return;
       }
+
+      if (item.consumableAction === 'teleport_random') {
+        const cur = activeCharRef.current;
+        const mapDef = cur ? mapsById.get(cur.mapId) : null;
+        if (!cur || !mapDef) return;
+        let rx = cur.x;
+        let ry = cur.y;
+        for (let attempt = 0; attempt < 50; attempt++) {
+          const tx = 2 + Math.floor(Math.random() * Math.max(1, mapDef.width - 4));
+          const ty = 2 + Math.floor(Math.random() * Math.max(1, mapDef.height - 4));
+          if (mapDef.gatCells[ty * mapDef.width + tx] === 0) {
+            rx = tx + 0.5;
+            ry = ty + 0.5;
+            break;
+          }
+        }
+        setActiveChar((prev) =>
+          prev
+            ? {
+                ...prev,
+                x: Number(rx.toFixed(2)),
+                y: Number(ry.toFixed(2)),
+                inventory: removeItemFromInventory(prev.inventory, itemId, 1),
+              }
+            : prev
+        );
+        worldBridgeRef.current?.syncPlayerCoords(rx, ry);
+        soundFx.playWarp();
+        logEvent(`Used ${item.name}! Teleported randomly.`);
+        return;
+      }
+
+      if (item.consumableAction === 'teleport_save') {
+        const cur = activeCharRef.current;
+        if (!cur) return;
+        const targetMap = cur.saveMapId || 'prontera';
+        const destDef = mapsById.get(targetMap);
+        const destX = cur.saveX || destDef?.spawnPoint.x || 23;
+        const destY = cur.saveY || destDef?.spawnPoint.y || 14;
+        if (cur.mapId !== targetMap) {
+          setGroundDrops([]);
+          setSelectedTarget(null);
+        }
+        setActiveChar((prev) =>
+          prev
+            ? {
+                ...prev,
+                mapId: targetMap,
+                x: destX,
+                y: destY,
+                inventory: removeItemFromInventory(prev.inventory, itemId, 1),
+              }
+            : prev
+        );
+        worldBridgeRef.current?.syncPlayerCoords(destX, destY);
+        soundFx.playWarp();
+        logEvent(`Used ${item.name}! Returned to ${destDef?.name || targetMap}.`);
+        return;
+      }
+
+      if (item.consumableAction === 'buff' && item.buffStats) {
+        const durationMs = item.buffStats.durationMs || 60000;
+        const buff: ActiveBuff = {
+          id: `item_${item.id}`,
+          name: item.name,
+          expiresAt: Date.now() + durationMs,
+          str: item.buffStats.str,
+          agi: item.buffStats.agi,
+          vit: item.buffStats.vit,
+          int: item.buffStats.int,
+          dex: item.buffStats.dex,
+          luk: item.buffStats.luk,
+          atk: item.buffStats.atk,
+          def: item.buffStats.def,
+          flee: item.buffStats.flee,
+          crit: item.buffStats.crit,
+          aspdBonus: item.buffStats.aspdBonus,
+        };
+        setActiveBuffs((prev) => [...prev.filter((b) => b.id !== buff.id), buff]);
+        setActiveChar((prev) =>
+          prev ? { ...prev, inventory: removeItemFromInventory(prev.inventory, itemId, 1) } : prev
+        );
+        soundFx.playHeal();
+        const cur = activeCharRef.current;
+        if (cur) {
+          worldBridgeRef.current?.pushServerEvent({
+            type: 'combat:popup',
+            x: cur.x,
+            y: cur.y - 1.2,
+            text: item.name.toUpperCase(),
+            color: '#fbbf24',
+            fxKind: 'buff',
+          });
+        }
+        logEvent(`Used ${item.name} (${Math.round(durationMs / 1000)}s)!`);
+        return;
+      }
+
+      const hpGain = item.healHp ?? (item.healSp ? 0 : 30);
+      const spGain = item.healSp ?? 0;
       setActiveChar((prev) => {
         if (!prev) return prev;
         const slot = prev.inventory.find((s) => s.itemId === itemId);
         if (!slot) return prev;
         soundFx.playHeal();
+        worldBridgeRef.current?.pushServerEvent({
+          type: 'combat:popup',
+          x: prev.x,
+          y: prev.y - 1.1,
+          text: hpGain > 0 ? `+${hpGain} HP` : `+${spGain} SP`,
+          color: hpGain > 0 ? '#34d399' : '#60a5fa',
+          fxKind: 'heal',
+        });
         return {
           ...prev,
-          hp: Math.min(prev.maxHp, prev.hp + (item.healHp || 30)),
-          sp: Math.min(prev.maxSp, prev.sp + (item.healSp || 0)),
+          hp: Math.min(prev.maxHp, prev.hp + hpGain),
+          sp: Math.min(prev.maxSp, prev.sp + spGain),
           inventory: removeItemFromInventory(prev.inventory, itemId, 1),
         };
       });
       logEvent(
-        `Used ${item.name} (+${item.healHp || 30} HP${item.healSp ? `, +${item.healSp} SP` : ''}).`
+        `Used ${item.name} (${[hpGain ? `+${hpGain} HP` : '', spGain ? `+${spGain} SP` : ''].filter(Boolean).join(', ')}).`
       );
     },
-    [authoritativeOnline, itemsById, logEvent, sendWs]
+    [authoritativeOnline, itemsById, mapsById, logEvent, sendWs]
   );
 
   const handleUseBestPotion = useCallback(() => {
     const cur = activeCharRef.current;
     if (!cur || cur.hp <= 0) return;
-    for (const pid of [503, 502, 501, 512]) {
+    for (const pid of [504, 503, 502, 501, 518, 522, 578, 506, 512, 507]) {
       if (cur.inventory.some((s) => s.itemId === pid && s.qty > 0)) {
         handleUseItem(pid);
         return;
       }
     }
-    logEvent('No healing potions or apples left in inventory.');
+    logEvent('No healing potions or food left in inventory.');
   }, [handleUseItem, logEvent]);
 
   const handleEquipItem = (itemId: number) => {
@@ -1389,8 +1520,9 @@ export function App() {
 
   const totalPotions = useMemo(() => {
     if (!activeChar) return 0;
+    const healingIds = new Set([501, 502, 503, 504, 506, 507, 512, 518, 522, 578]);
     return activeChar.inventory
-      .filter((s) => s.itemId === 501 || s.itemId === 502 || s.itemId === 503 || s.itemId === 512)
+      .filter((s) => healingIds.has(s.itemId))
       .reduce((acc, s) => acc + s.qty, 0);
   }, [activeChar]);
 

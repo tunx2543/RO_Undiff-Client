@@ -6,6 +6,72 @@
       "username": "e2e_tester_1796784552685",
       "passwordHash": "b2145d257ddec706765ceee753c97da1:43a3086816c52d4a3eeaaff95441884dd1193288bfcdb2d63e7c58e6b97e41c4bd7b62372988a85522cc8759490fece3b9caf27fd641c1c7221ce2d2077ffb6d",
       "createdAt": "2026-12-09T02:49:12.794Z"
+    },
+    {
+      "id": "acc_1796794750168_4c7fc9da",
+      "username": "e2e_ro_1796794750077",
+      "passwordHash": "caddc25c12d470f09da96f204e54a043:acb10119a622e728fc983010da5e9d449f1e6786976c6634c767f3bfbad33dacef6c9f6efa05d52a945d38b6845a34e17e4e6af607e0ea518933981174f0bd2f",
+      "createdAt": "2026-12-09T05:39:10.231Z"
+    },
+    {
+      "id": "acc_1796794759795_b0e628ed",
+      "username": "e2e_ro_1796794759700",
+      "passwordHash": "bb0df3db678689952b9a0c3b5047f046:3ddf1858a157282535731f3d5d453564d3d9049017effa0933816be32c99c0de0e2c5acee1a079259f04c1978a9dc859a1121765ccef96913f429d977a640b4f",
+      "createdAt": "2026-12-09T05:39:19.853Z"
+    },
+    {
+      "id": "acc_1796794782717_99110d36",
+      "username": "e2e_ro_1796794782643",
+      "passwordHash": "b47d6eff090a8bf1bbc869257d5edc9f:04ab2cd54adab553f8d39e75bc082359cb27f4c76498f2a7f87364e7001319defa306aafe30a9ca8e8f7a049a06bb30eb1e86e74c30cae96b51af4b3e057544d",
+      "createdAt": "2026-12-09T05:39:42.763Z"
+    },
+    {
+      "id": "acc_1796794805148_bbc43ee6",
+      "username": "e2e_ro_1796794805140",
+      "passwordHash": "e07298bda99988c05e6bc612a8dafa81:facbefad92f7f0eb7e4d8e13214ae2238367a7f5c623e0697b44dd25cfc0592e71e93fd04a82139f0f4fc11f76634519a389386792705c3ac677473591e4e099",
+      "createdAt": "2026-12-09T05:40:05.196Z"
+    },
+    {
+      "id": "acc_1796794818483_a584269b",
+      "username": "e2e_ro_1796794818475",
+      "passwordHash": "78e3cb1d3538885177bfe912df49a82d:2583a2ba1e06ef8415fa169448f0f449de35e991cc5e7767a0a92c113b26058401bbf0c4ec6802ab928a51952b3854e2d6afa6b643e77bb5063730e6c2b90ff1",
+      "createdAt": "2026-12-09T05:40:18.530Z"
+    },
+    {
+      "id": "acc_1796794831053_d06160f0",
+      "username": "e2e_ro_1796794831045",
+      "passwordHash": "82426f8d8693d9a065699d10457593e9:54c6d3b32018a748b5fb2aaf3cad9fef11a18e49afe3fc21b489c0cebbdcabb5840aa35fd6ced32755edc9162c80195b0d1fe50894e6a28affa3a4ef9bebbeaf",
+      "createdAt": "2026-12-09T05:40:31.101Z"
+    },
+    {
+      "id": "acc_1796795644079_44de7df1",
+      "username": "vfxtest_1796795644056",
+      "passwordHash": "873942457ec1923a051a70decbe099a0:655df06e15cd8374d6bea3912800ae6a0c2df0e29c10c250c87c87dc56d6ca4afb3b77686b7a54891c09a331707284d74ad441d777aba4a2ed7c619200e72d73",
+      "createdAt": "2026-12-09T05:54:04.156Z"
+    },
+    {
+      "id": "acc_1796795657268_8137441a",
+      "username": "vfxtest_1796795657260",
+      "passwordHash": "373f6df6a6836842b2f9e66f811f5979:ed110a02ff5358d0c8be8b9d6dd6a6e7e8bd7a2c6152f069ad6ac62a6889a04a360d28855c9907f2d4f22a65bf522b21c193f5fdd8d2a73ec4305228e789acd7",
+      "createdAt": "2026-12-09T05:54:17.339Z"
+    },
+    {
+      "id": "acc_1796795679965_279e7f5b",
+      "username": "vfxtest_1796795679958",
+      "passwordHash": "a676087c6f8295b2c15d954940be9520:3874a7af8bb9ed53e2c2dd9c2fd01f20596d484e2f4916c4564eb487f874a4a0b4c1cf05a3748b435cfd72351e48979a2cc8288638378e3815b39d561231825d",
+      "createdAt": "2026-12-09T05:54:40.020Z"
+    },
+    {
+      "id": "acc_1796795730008_3e5ce2a5",
+      "username": "vfxtest2_1796795730000",
+      "passwordHash": "61a0bdde40a43d55355eb592ee24086b:98d9e63483391f31ceb9a50b1c80ce844784fd3d6e5273af4ac56eb625d150fe530192813e0fd4e633db226b1121b9b4b9457a9b97fb47423cfb0d402d7e861a",
+      "createdAt": "2026-12-09T05:55:30.060Z"
+    },
+    {
+      "id": "acc_1796795737695_3cf34890",
+      "username": "vfxtest3_1796795737686",
+      "passwordHash": "f02c227b27769f23bb2b45b60bdd50b7:85e468173f26b10292ec43006d041f1f6384d547bb3b284106e4b1aa98506bab8e576a5ad8419297ecd07575410d0a9ab9fc48f920a0851d121571c586861a54",
+      "createdAt": "2026-12-09T05:55:37.757Z"
     }
   ],
   "characters": [
@@ -142,6 +208,550 @@
       "quests": {},
       "partyId": null,
       "updatedAt": "2026-12-09T02:49:13.183Z"
+    },
+    {
+      "id": "char_1796794782779_f17b38",
+      "accountId": "acc_1796794782717_99110d36",
+      "slot": 0,
+      "name": "TestNovice",
+      "job": "Novice",
+      "hairColor": "#fbbf24",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 109,
+      "maxHp": 154,
+      "sp": 33,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 34.5,
+      "y": 4,
+      "direction": 4,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:39:52.792Z"
+    },
+    {
+      "id": "char_1796794805202_95193c",
+      "accountId": "acc_1796794805148_bbc43ee6",
+      "slot": 0,
+      "name": "TestNovice",
+      "job": "Novice",
+      "hairColor": "#fbbf24",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 100,
+      "maxHp": 154,
+      "sp": 30,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 24,
+      "y": 18,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:40:05.315Z"
+    },
+    {
+      "id": "char_1796794818537_a53591",
+      "accountId": "acc_1796794818483_a584269b",
+      "slot": 0,
+      "name": "TestNovice",
+      "job": "Novice",
+      "hairColor": "#fbbf24",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 100,
+      "maxHp": 154,
+      "sp": 30,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prontera",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 18,
+      "y": 27,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:40:18.668Z"
+    },
+    {
+      "id": "char_1796794831107_8aa4a9",
+      "accountId": "acc_1796794831053_d06160f0",
+      "slot": 0,
+      "name": "TestNovice",
+      "job": "Novice",
+      "hairColor": "#fbbf24",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 100,
+      "maxHp": 154,
+      "sp": 30,
+      "maxSp": 49,
+      "zeny": 90,
+      "mapId": "pay_fild01",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 24.5,
+      "y": 15.5,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:40:31.143Z"
+    },
+    {
+      "id": "char_1796795657346_de5292",
+      "accountId": "acc_1796795657268_8137441a",
+      "slot": 0,
+      "name": "Tst657342",
+      "job": "Novice",
+      "hairColor": "#3b82f6",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 0,
+      "maxHp": 154,
+      "sp": 33,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 24,
+      "y": 18,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:54:26.358Z"
+    },
+    {
+      "id": "char_1796795680028_320ef6",
+      "accountId": "acc_1796795679965_279e7f5b",
+      "slot": 0,
+      "name": "Tst680024",
+      "job": "Novice",
+      "hairColor": "#3b82f6",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 121,
+      "maxHp": 154,
+      "sp": 37,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 24,
+      "y": 18,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:54:49.539Z"
+    },
+    {
+      "id": "char_1796795730067_1e40cf",
+      "accountId": "acc_1796795730008_3e5ce2a5",
+      "slot": 0,
+      "name": "Pay730064",
+      "job": "Novice",
+      "hairColor": "#3b82f6",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 100,
+      "maxHp": 154,
+      "sp": 30,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 24,
+      "y": 18,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:55:30.183Z"
+    },
+    {
+      "id": "char_1796795737777_1e9a43",
+      "accountId": "acc_1796795737695_3cf34890",
+      "slot": 0,
+      "name": "Sew737774",
+      "job": "Novice",
+      "hairColor": "#3b82f6",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 112,
+      "maxHp": 154,
+      "sp": 34,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 24,
+      "y": 18,
+      "direction": 0,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T05:55:43.791Z"
     }
   ],
   "storageByAccount": {}

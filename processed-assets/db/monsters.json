@@ -92,6 +92,48 @@
     ]
   },
   {
+    "id": 1008,
+    "aegisName": "PUPA",
+    "spriteKey": "pupa",
+    "name": "Pupa",
+    "level": 2,
+    "size": "Small",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 195,
+    "atkMin": 3,
+    "atkMax": 5,
+    "def": 8,
+    "mdef": 10,
+    "flee": 2,
+    "hit": 5,
+    "baseExp": 42,
+    "jobExp": 38,
+    "zenyMin": 15,
+    "zenyMax": 35,
+    "speed": 0.4,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 915,
+        "rate": 0.75
+      },
+      {
+        "itemId": 938,
+        "rate": 0.35
+      },
+      {
+        "itemId": 2101,
+        "rate": 0.07
+      },
+      {
+        "itemId": 4008,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
     "id": 1113,
     "aegisName": "DROPS",
     "spriteKey": "drops",
@@ -126,6 +168,10 @@
       {
         "itemId": 502,
         "rate": 0.15
+      },
+      {
+        "itemId": 507,
+        "rate": 0.25
       },
       {
         "itemId": 1010,
@@ -180,6 +226,208 @@
     ]
   },
   {
+    "id": 1010,
+    "aegisName": "WILLOW",
+    "spriteKey": "willow",
+    "name": "Willow",
+    "level": 4,
+    "size": "Medium",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Plant",
+    "hp": 110,
+    "atkMin": 12,
+    "atkMax": 19,
+    "def": 6,
+    "mdef": 12,
+    "flee": 9,
+    "hit": 11,
+    "baseExp": 38,
+    "jobExp": 32,
+    "zenyMin": 28,
+    "zenyMax": 58,
+    "speed": 1.6,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 507,
+        "rate": 0.4
+      },
+      {
+        "itemId": 501,
+        "rate": 0.25
+      },
+      {
+        "itemId": 1601,
+        "rate": 0.06
+      },
+      {
+        "itemId": 4007,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1011,
+    "aegisName": "CHONCHON",
+    "spriteKey": "chonchon",
+    "name": "Chonchon",
+    "level": 4,
+    "size": "Small",
+    "element": "Wind",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 92,
+    "atkMin": 13,
+    "atkMax": 19,
+    "def": 5,
+    "mdef": 0,
+    "flee": 15,
+    "hit": 12,
+    "baseExp": 36,
+    "jobExp": 30,
+    "zenyMin": 24,
+    "zenyMax": 50,
+    "speed": 2.6,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 601,
+        "rate": 0.35
+      },
+      {
+        "itemId": 909,
+        "rate": 0.4
+      },
+      {
+        "itemId": 1207,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1009,
+    "aegisName": "CONDOR",
+    "spriteKey": "condor",
+    "name": "Condor",
+    "level": 5,
+    "size": "Medium",
+    "element": "Wind",
+    "elementLevel": 1,
+    "race": "Brute",
+    "hp": 125,
+    "atkMin": 14,
+    "atkMax": 21,
+    "def": 5,
+    "mdef": 5,
+    "flee": 14,
+    "hit": 14,
+    "baseExp": 45,
+    "jobExp": 36,
+    "zenyMin": 32,
+    "zenyMax": 66,
+    "speed": 2.4,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 916,
+        "rate": 0.55
+      },
+      {
+        "itemId": 502,
+        "rate": 0.2
+      },
+      {
+        "itemId": 1701,
+        "rate": 0.06
+      },
+      {
+        "itemId": 4010,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1167,
+    "aegisName": "SAVAGE_BABE",
+    "spriteKey": "savagebabe",
+    "name": "Savage Babe",
+    "level": 7,
+    "size": "Small",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Brute",
+    "hp": 155,
+    "atkMin": 16,
+    "atkMax": 24,
+    "def": 7,
+    "mdef": 4,
+    "flee": 13,
+    "hit": 15,
+    "baseExp": 58,
+    "jobExp": 46,
+    "zenyMin": 40,
+    "zenyMax": 80,
+    "speed": 2.2,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 502,
+        "rate": 0.28
+      },
+      {
+        "itemId": 507,
+        "rate": 0.35
+      },
+      {
+        "itemId": 2307,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1004,
+    "aegisName": "HORNET",
+    "spriteKey": "hornet",
+    "name": "Hornet",
+    "level": 8,
+    "size": "Small",
+    "element": "Wind",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 168,
+    "atkMin": 18,
+    "atkMax": 27,
+    "def": 6,
+    "mdef": 5,
+    "flee": 18,
+    "hit": 18,
+    "baseExp": 65,
+    "jobExp": 52,
+    "zenyMin": 45,
+    "zenyMax": 88,
+    "speed": 2.5,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 518,
+        "rate": 0.26
+      },
+      {
+        "itemId": 506,
+        "rate": 0.24
+      },
+      {
+        "itemId": 1207,
+        "rate": 0.06
+      },
+      {
+        "itemId": 4012,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
     "id": 1052,
     "aegisName": "ROCKER",
     "spriteKey": "rocker",
@@ -222,6 +470,174 @@
       {
         "itemId": 4004,
         "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1242,
+    "aegisName": "MARIN",
+    "spriteKey": "marin",
+    "name": "Marin",
+    "level": 10,
+    "size": "Medium",
+    "element": "Water",
+    "elementLevel": 2,
+    "race": "Plant",
+    "hp": 225,
+    "atkMin": 20,
+    "atkMax": 30,
+    "def": 9,
+    "mdef": 12,
+    "flee": 16,
+    "hit": 17,
+    "baseExp": 88,
+    "jobExp": 70,
+    "zenyMin": 60,
+    "zenyMax": 110,
+    "speed": 1.8,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 909,
+        "rate": 0.65
+      },
+      {
+        "itemId": 508,
+        "rate": 0.35
+      },
+      {
+        "itemId": 505,
+        "rate": 0.14
+      },
+      {
+        "itemId": 578,
+        "rate": 0.25
+      }
+    ]
+  },
+  {
+    "id": 1023,
+    "aegisName": "AMBERNITE",
+    "spriteKey": "ambernite",
+    "name": "Ambernite",
+    "level": 11,
+    "size": "Small",
+    "element": "Water",
+    "elementLevel": 1,
+    "race": "Fish",
+    "hp": 260,
+    "atkMin": 21,
+    "atkMax": 32,
+    "def": 16,
+    "mdef": 10,
+    "flee": 12,
+    "hit": 18,
+    "baseExp": 98,
+    "jobExp": 78,
+    "zenyMin": 65,
+    "zenyMax": 125,
+    "speed": 1.4,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 938,
+        "rate": 0.5
+      },
+      {
+        "itemId": 2102,
+        "rate": 0.06
+      },
+      {
+        "itemId": 1010,
+        "rate": 0.25
+      },
+      {
+        "itemId": 4014,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1018,
+    "aegisName": "CREAMY",
+    "spriteKey": "creamy",
+    "name": "Creamy",
+    "level": 12,
+    "size": "Small",
+    "element": "Wind",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 270,
+    "atkMin": 23,
+    "atkMax": 34,
+    "def": 9,
+    "mdef": 18,
+    "flee": 22,
+    "hit": 20,
+    "baseExp": 110,
+    "jobExp": 88,
+    "zenyMin": 75,
+    "zenyMax": 140,
+    "speed": 2.7,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 601,
+        "rate": 0.45
+      },
+      {
+        "itemId": 602,
+        "rate": 0.22
+      },
+      {
+        "itemId": 518,
+        "rate": 0.26
+      },
+      {
+        "itemId": 4009,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1020,
+    "aegisName": "MANDRAGORA",
+    "spriteKey": "mandragora",
+    "name": "Mandragora",
+    "level": 12,
+    "size": "Medium",
+    "element": "Earth",
+    "elementLevel": 2,
+    "race": "Plant",
+    "hp": 295,
+    "atkMin": 25,
+    "atkMax": 37,
+    "def": 10,
+    "mdef": 12,
+    "flee": 15,
+    "hit": 21,
+    "baseExp": 118,
+    "jobExp": 92,
+    "zenyMin": 80,
+    "zenyMax": 145,
+    "speed": 0.8,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 506,
+        "rate": 0.35
+      },
+      {
+        "itemId": 507,
+        "rate": 0.45
+      },
+      {
+        "itemId": 578,
+        "rate": 0.22
+      },
+      {
+        "itemId": 2208,
+        "rate": 0.07
       }
     ]
   },
@@ -272,6 +688,90 @@
     ]
   },
   {
+    "id": 1042,
+    "aegisName": "STEEL_CHONCHON",
+    "spriteKey": "steelchonchon",
+    "name": "Steel Chonchon",
+    "level": 13,
+    "size": "Small",
+    "element": "Wind",
+    "elementLevel": 1,
+    "race": "Insect",
+    "hp": 320,
+    "atkMin": 27,
+    "atkMax": 40,
+    "def": 14,
+    "mdef": 8,
+    "flee": 24,
+    "hit": 24,
+    "baseExp": 130,
+    "jobExp": 102,
+    "zenyMin": 85,
+    "zenyMax": 160,
+    "speed": 2.8,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 998,
+        "rate": 0.5
+      },
+      {
+        "itemId": 601,
+        "rate": 0.32
+      },
+      {
+        "itemId": 1216,
+        "rate": 0.05
+      },
+      {
+        "itemId": 656,
+        "rate": 0.12
+      }
+    ]
+  },
+  {
+    "id": 1019,
+    "aegisName": "PECOPECO",
+    "spriteKey": "pecopeco",
+    "name": "Peco Peco",
+    "level": 14,
+    "size": "Large",
+    "element": "Fire",
+    "elementLevel": 1,
+    "race": "Brute",
+    "hp": 390,
+    "atkMin": 30,
+    "atkMax": 45,
+    "def": 12,
+    "mdef": 6,
+    "flee": 19,
+    "hit": 24,
+    "baseExp": 150,
+    "jobExp": 118,
+    "zenyMin": 95,
+    "zenyMax": 185,
+    "speed": 2.6,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 916,
+        "rate": 0.6
+      },
+      {
+        "itemId": 503,
+        "rate": 0.25
+      },
+      {
+        "itemId": 1407,
+        "rate": 0.07
+      },
+      {
+        "itemId": 4011,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
     "id": 1014,
     "aegisName": "SPORE",
     "spriteKey": "spore",
@@ -300,6 +800,10 @@
         "rate": 0.65
       },
       {
+        "itemId": 578,
+        "rate": 0.32
+      },
+      {
         "itemId": 717,
         "rate": 0.22
       },
@@ -310,6 +814,90 @@
       {
         "itemId": 503,
         "rate": 0.2
+      }
+    ]
+  },
+  {
+    "id": 1056,
+    "aegisName": "SMOKIE",
+    "spriteKey": "smokie",
+    "name": "Smokie",
+    "level": 15,
+    "size": "Small",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Brute",
+    "hp": 360,
+    "atkMin": 29,
+    "atkMax": 43,
+    "def": 12,
+    "mdef": 10,
+    "flee": 25,
+    "hit": 25,
+    "baseExp": 160,
+    "jobExp": 128,
+    "zenyMin": 110,
+    "zenyMax": 200,
+    "speed": 2.5,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 578,
+        "rate": 0.38
+      },
+      {
+        "itemId": 503,
+        "rate": 0.25
+      },
+      {
+        "itemId": 2335,
+        "rate": 0.05
+      },
+      {
+        "itemId": 4013,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1057,
+    "aegisName": "YOYO",
+    "spriteKey": "yoyo",
+    "name": "Yoyo",
+    "level": 16,
+    "size": "Small",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "Brute",
+    "hp": 410,
+    "atkMin": 33,
+    "atkMax": 48,
+    "def": 13,
+    "mdef": 8,
+    "flee": 26,
+    "hit": 27,
+    "baseExp": 175,
+    "jobExp": 138,
+    "zenyMin": 120,
+    "zenyMax": 215,
+    "speed": 2.7,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 578,
+        "rate": 0.35
+      },
+      {
+        "itemId": 503,
+        "rate": 0.28
+      },
+      {
+        "itemId": 2607,
+        "rate": 0.05
+      },
+      {
+        "itemId": 656,
+        "rate": 0.12
       }
     ]
   },
@@ -356,6 +944,216 @@
     ]
   },
   {
+    "id": 1077,
+    "aegisName": "POISON_SPORE",
+    "spriteKey": "poisonspore",
+    "name": "Poison Spore",
+    "level": 19,
+    "size": "Medium",
+    "element": "Poison",
+    "elementLevel": 2,
+    "race": "Plant",
+    "hp": 560,
+    "atkMin": 40,
+    "atkMax": 58,
+    "def": 16,
+    "mdef": 18,
+    "flee": 26,
+    "hit": 31,
+    "baseExp": 245,
+    "jobExp": 195,
+    "zenyMin": 155,
+    "zenyMax": 270,
+    "speed": 2,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 921,
+        "rate": 0.65
+      },
+      {
+        "itemId": 508,
+        "rate": 0.32
+      },
+      {
+        "itemId": 505,
+        "rate": 0.18
+      },
+      {
+        "itemId": 985,
+        "rate": 0.22
+      }
+    ]
+  },
+  {
+    "id": 1033,
+    "aegisName": "ELDER_WILLOW",
+    "spriteKey": "elderwillow",
+    "name": "Elder Willow",
+    "level": 20,
+    "size": "Medium",
+    "element": "Fire",
+    "elementLevel": 2,
+    "race": "Plant",
+    "hp": 640,
+    "atkMin": 44,
+    "atkMax": 64,
+    "def": 18,
+    "mdef": 22,
+    "flee": 24,
+    "hit": 32,
+    "baseExp": 285,
+    "jobExp": 225,
+    "zenyMin": 170,
+    "zenyMax": 300,
+    "speed": 1.9,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 507,
+        "rate": 0.45
+      },
+      {
+        "itemId": 504,
+        "rate": 0.2
+      },
+      {
+        "itemId": 1610,
+        "rate": 0.05
+      },
+      {
+        "itemId": 2230,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1005,
+    "aegisName": "FAMILIAR",
+    "spriteKey": "familiar",
+    "name": "Familiar",
+    "level": 8,
+    "size": "Small",
+    "element": "Shadow",
+    "elementLevel": 1,
+    "race": "Brute",
+    "hp": 175,
+    "atkMin": 19,
+    "atkMax": 28,
+    "def": 7,
+    "mdef": 6,
+    "flee": 20,
+    "hit": 19,
+    "baseExp": 70,
+    "jobExp": 56,
+    "zenyMin": 48,
+    "zenyMax": 92,
+    "speed": 2.7,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 913,
+        "rate": 0.65
+      },
+      {
+        "itemId": 502,
+        "rate": 0.25
+      },
+      {
+        "itemId": 1207,
+        "rate": 0.06
+      },
+      {
+        "itemId": 601,
+        "rate": 0.22
+      }
+    ]
+  },
+  {
+    "id": 1015,
+    "aegisName": "ZOMBIE",
+    "spriteKey": "zombie",
+    "name": "Zombie",
+    "level": 16,
+    "size": "Medium",
+    "element": "Undead",
+    "elementLevel": 1,
+    "race": "Undead",
+    "hp": 460,
+    "atkMin": 34,
+    "atkMax": 50,
+    "def": 12,
+    "mdef": 12,
+    "flee": 18,
+    "hit": 26,
+    "baseExp": 185,
+    "jobExp": 145,
+    "zenyMin": 120,
+    "zenyMax": 220,
+    "speed": 1.5,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 932,
+        "rate": 0.5
+      },
+      {
+        "itemId": 503,
+        "rate": 0.28
+      },
+      {
+        "itemId": 2405,
+        "rate": 0.05
+      },
+      {
+        "itemId": 4015,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1111,
+    "aegisName": "DRAINLIAR",
+    "spriteKey": "drainliar",
+    "name": "Drainliar",
+    "level": 19,
+    "size": "Small",
+    "element": "Shadow",
+    "elementLevel": 2,
+    "race": "Brute",
+    "hp": 530,
+    "atkMin": 42,
+    "atkMax": 61,
+    "def": 14,
+    "mdef": 12,
+    "flee": 30,
+    "hit": 33,
+    "baseExp": 240,
+    "jobExp": 190,
+    "zenyMin": 150,
+    "zenyMax": 270,
+    "speed": 2.9,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 913,
+        "rate": 0.7
+      },
+      {
+        "itemId": 504,
+        "rate": 0.18
+      },
+      {
+        "itemId": 1250,
+        "rate": 0.05
+      },
+      {
+        "itemId": 985,
+        "rate": 0.2
+      }
+    ]
+  },
+  {
     "id": 1076,
     "aegisName": "SKELETON",
     "spriteKey": "skeleton",
@@ -380,6 +1178,10 @@
     "aggressive": true,
     "drops": [
       {
+        "itemId": 932,
+        "rate": 0.55
+      },
+      {
         "itemId": 998,
         "rate": 0.5
       },
@@ -398,6 +1200,736 @@
       {
         "itemId": 4006,
         "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1026,
+    "aegisName": "MUNAK",
+    "spriteKey": "munak",
+    "name": "Munak",
+    "level": 22,
+    "size": "Medium",
+    "element": "Undead",
+    "elementLevel": 1,
+    "race": "Undead",
+    "hp": 760,
+    "atkMin": 49,
+    "atkMax": 72,
+    "def": 18,
+    "mdef": 20,
+    "flee": 27,
+    "hit": 35,
+    "baseExp": 345,
+    "jobExp": 270,
+    "zenyMin": 210,
+    "zenyMax": 360,
+    "speed": 2.1,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 932,
+        "rate": 0.48
+      },
+      {
+        "itemId": 504,
+        "rate": 0.22
+      },
+      {
+        "itemId": 2321,
+        "rate": 0.06
+      },
+      {
+        "itemId": 2608,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1016,
+    "aegisName": "ARCHER_SKELETON",
+    "spriteKey": "archerskel",
+    "name": "Archer Skeleton",
+    "level": 23,
+    "size": "Medium",
+    "element": "Undead",
+    "elementLevel": 1,
+    "race": "Undead",
+    "hp": 820,
+    "atkMin": 54,
+    "atkMax": 78,
+    "def": 16,
+    "mdef": 14,
+    "flee": 31,
+    "hit": 40,
+    "baseExp": 380,
+    "jobExp": 295,
+    "zenyMin": 230,
+    "zenyMax": 410,
+    "speed": 2.3,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 932,
+        "rate": 0.5
+      },
+      {
+        "itemId": 1710,
+        "rate": 0.07
+      },
+      {
+        "itemId": 2285,
+        "rate": 0.04
+      },
+      {
+        "itemId": 4017,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1188,
+    "aegisName": "BONGUN",
+    "spriteKey": "bongun",
+    "name": "Bongun",
+    "level": 24,
+    "size": "Medium",
+    "element": "Undead",
+    "elementLevel": 1,
+    "race": "Undead",
+    "hp": 910,
+    "atkMin": 58,
+    "atkMax": 84,
+    "def": 21,
+    "mdef": 16,
+    "flee": 30,
+    "hit": 37,
+    "baseExp": 420,
+    "jobExp": 325,
+    "zenyMin": 250,
+    "zenyMax": 440,
+    "speed": 2.4,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 932,
+        "rate": 0.5
+      },
+      {
+        "itemId": 504,
+        "rate": 0.28
+      },
+      {
+        "itemId": 1510,
+        "rate": 0.06
+      },
+      {
+        "itemId": 984,
+        "rate": 0.22
+      }
+    ]
+  },
+  {
+    "id": 1028,
+    "aegisName": "SOLDIER_SKELETON",
+    "spriteKey": "soldierskel",
+    "name": "Soldier Skeleton",
+    "level": 25,
+    "size": "Medium",
+    "element": "Undead",
+    "elementLevel": 1,
+    "race": "Undead",
+    "hp": 980,
+    "atkMin": 62,
+    "atkMax": 90,
+    "def": 24,
+    "mdef": 15,
+    "flee": 32,
+    "hit": 39,
+    "baseExp": 465,
+    "jobExp": 360,
+    "zenyMin": 280,
+    "zenyMax": 490,
+    "speed": 2.5,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 932,
+        "rate": 0.55
+      },
+      {
+        "itemId": 1116,
+        "rate": 0.08
+      },
+      {
+        "itemId": 1155,
+        "rate": 0.05
+      },
+      {
+        "itemId": 4016,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1179,
+    "aegisName": "WHISPER",
+    "spriteKey": "whisper",
+    "name": "Whisper",
+    "level": 26,
+    "size": "Medium",
+    "element": "Shadow",
+    "elementLevel": 3,
+    "race": "Demon",
+    "hp": 1050,
+    "atkMin": 64,
+    "atkMax": 92,
+    "def": 15,
+    "mdef": 35,
+    "flee": 40,
+    "hit": 38,
+    "baseExp": 510,
+    "jobExp": 395,
+    "zenyMin": 310,
+    "zenyMax": 540,
+    "speed": 2.7,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 505,
+        "rate": 0.28
+      },
+      {
+        "itemId": 717,
+        "rate": 0.35
+      },
+      {
+        "itemId": 2307,
+        "rate": 0.06
+      },
+      {
+        "itemId": 4018,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1170,
+    "aegisName": "SOHEE",
+    "spriteKey": "sohee",
+    "name": "Sohee",
+    "level": 27,
+    "size": "Medium",
+    "element": "Water",
+    "elementLevel": 1,
+    "race": "Demon",
+    "hp": 1180,
+    "atkMin": 68,
+    "atkMax": 98,
+    "def": 18,
+    "mdef": 30,
+    "flee": 34,
+    "hit": 40,
+    "baseExp": 560,
+    "jobExp": 430,
+    "zenyMin": 340,
+    "zenyMax": 590,
+    "speed": 2.4,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 505,
+        "rate": 0.32
+      },
+      {
+        "itemId": 504,
+        "rate": 0.35
+      },
+      {
+        "itemId": 2321,
+        "rate": 0.07
+      },
+      {
+        "itemId": 2608,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1024,
+    "aegisName": "ORC_WARRIOR",
+    "spriteKey": "orcwarrior",
+    "name": "Orc Warrior",
+    "level": 28,
+    "size": "Medium",
+    "element": "Earth",
+    "elementLevel": 1,
+    "race": "DemiHuman",
+    "hp": 1320,
+    "atkMin": 74,
+    "atkMax": 106,
+    "def": 26,
+    "mdef": 12,
+    "flee": 30,
+    "hit": 41,
+    "baseExp": 620,
+    "jobExp": 480,
+    "zenyMin": 380,
+    "zenyMax": 650,
+    "speed": 2.5,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 1351,
+        "rate": 0.06
+      },
+      {
+        "itemId": 2314,
+        "rate": 0.05
+      },
+      {
+        "itemId": 984,
+        "rate": 0.3
+      },
+      {
+        "itemId": 504,
+        "rate": 0.35
+      }
+    ]
+  },
+  {
+    "id": 1180,
+    "aegisName": "NINE_TAIL",
+    "spriteKey": "ninetail",
+    "name": "Nine Tail",
+    "level": 30,
+    "size": "Medium",
+    "element": "Fire",
+    "elementLevel": 3,
+    "race": "Brute",
+    "hp": 1500,
+    "atkMin": 82,
+    "atkMax": 118,
+    "def": 22,
+    "mdef": 28,
+    "flee": 38,
+    "hit": 44,
+    "baseExp": 720,
+    "jobExp": 560,
+    "zenyMin": 440,
+    "zenyMax": 760,
+    "speed": 2.8,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 518,
+        "rate": 0.4
+      },
+      {
+        "itemId": 526,
+        "rate": 0.2
+      },
+      {
+        "itemId": 1616,
+        "rate": 0.04
+      },
+      {
+        "itemId": 2601,
+        "rate": 0.05
+      }
+    ]
+  },
+  {
+    "id": 1101,
+    "aegisName": "BAPHOMET_JR",
+    "spriteKey": "baphometjr",
+    "name": "Baphomet Jr.",
+    "level": 31,
+    "size": "Small",
+    "element": "Shadow",
+    "elementLevel": 2,
+    "race": "Demon",
+    "hp": 1620,
+    "atkMin": 88,
+    "atkMax": 126,
+    "def": 24,
+    "mdef": 25,
+    "flee": 41,
+    "hit": 45,
+    "baseExp": 790,
+    "jobExp": 610,
+    "zenyMin": 480,
+    "zenyMax": 840,
+    "speed": 2.9,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 526,
+        "rate": 0.22
+      },
+      {
+        "itemId": 1254,
+        "rate": 0.05
+      },
+      {
+        "itemId": 984,
+        "rate": 0.32
+      },
+      {
+        "itemId": 4019,
+        "rate": 0.06
+      }
+    ]
+  },
+  {
+    "id": 1029,
+    "aegisName": "ISIS",
+    "spriteKey": "isis",
+    "name": "Isis",
+    "level": 33,
+    "size": "Large",
+    "element": "Shadow",
+    "elementLevel": 2,
+    "race": "Demon",
+    "hp": 1850,
+    "atkMin": 95,
+    "atkMax": 136,
+    "def": 27,
+    "mdef": 32,
+    "flee": 37,
+    "hit": 47,
+    "baseExp": 900,
+    "jobExp": 700,
+    "zenyMin": 560,
+    "zenyMax": 960,
+    "speed": 2.6,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 526,
+        "rate": 0.28
+      },
+      {
+        "itemId": 2602,
+        "rate": 0.06
+      },
+      {
+        "itemId": 1714,
+        "rate": 0.04
+      },
+      {
+        "itemId": 985,
+        "rate": 0.35
+      }
+    ]
+  },
+  {
+    "id": 1088,
+    "aegisName": "VOCAL",
+    "spriteKey": "vocal",
+    "name": "Vocal [Mini-Boss]",
+    "level": 18,
+    "size": "Medium",
+    "element": "Earth",
+    "elementLevel": 2,
+    "race": "Insect",
+    "hp": 1350,
+    "atkMin": 48,
+    "atkMax": 72,
+    "def": 18,
+    "mdef": 20,
+    "flee": 28,
+    "hit": 34,
+    "baseExp": 540,
+    "jobExp": 420,
+    "zenyMin": 450,
+    "zenyMax": 800,
+    "speed": 2.4,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 526,
+        "rate": 0.5
+      },
+      {
+        "itemId": 984,
+        "rate": 0.45
+      },
+      {
+        "itemId": 2214,
+        "rate": 0.14
+      },
+      {
+        "itemId": 4004,
+        "rate": 0.18
+      }
+    ]
+  },
+  {
+    "id": 1093,
+    "aegisName": "ECLIPSE",
+    "spriteKey": "eclipse",
+    "name": "Eclipse [Mini-Boss]",
+    "level": 19,
+    "size": "Large",
+    "element": "Neutral",
+    "elementLevel": 3,
+    "race": "Brute",
+    "hp": 1550,
+    "atkMin": 52,
+    "atkMax": 78,
+    "def": 20,
+    "mdef": 24,
+    "flee": 30,
+    "hit": 36,
+    "baseExp": 640,
+    "jobExp": 500,
+    "zenyMin": 520,
+    "zenyMax": 950,
+    "speed": 2.6,
+    "aggressive": false,
+    "drops": [
+      {
+        "itemId": 526,
+        "rate": 0.5
+      },
+      {
+        "itemId": 2214,
+        "rate": 0.2
+      },
+      {
+        "itemId": 607,
+        "rate": 0.18
+      },
+      {
+        "itemId": 4002,
+        "rate": 0.2
+      }
+    ]
+  },
+  {
+    "id": 1090,
+    "aegisName": "MASTERING",
+    "spriteKey": "mastering",
+    "name": "Mastering [Mini-Boss]",
+    "level": 22,
+    "size": "Large",
+    "element": "Water",
+    "elementLevel": 2,
+    "race": "Plant",
+    "hp": 2100,
+    "atkMin": 60,
+    "atkMax": 90,
+    "def": 22,
+    "mdef": 25,
+    "flee": 30,
+    "hit": 38,
+    "baseExp": 880,
+    "jobExp": 680,
+    "zenyMin": 700,
+    "zenyMax": 1300,
+    "speed": 2.1,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 504,
+        "rate": 0.65
+      },
+      {
+        "itemId": 607,
+        "rate": 0.25
+      },
+      {
+        "itemId": 2214,
+        "rate": 0.22
+      },
+      {
+        "itemId": 714,
+        "rate": 0.12
+      },
+      {
+        "itemId": 4001,
+        "rate": 0.22
+      }
+    ]
+  },
+  {
+    "id": 1120,
+    "aegisName": "GHOSTRING",
+    "spriteKey": "ghostring",
+    "name": "Ghostring [Mini-Boss]",
+    "level": 28,
+    "size": "Medium",
+    "element": "Shadow",
+    "elementLevel": 4,
+    "race": "Demon",
+    "hp": 2900,
+    "atkMin": 78,
+    "atkMax": 112,
+    "def": 24,
+    "mdef": 45,
+    "flee": 42,
+    "hit": 44,
+    "baseExp": 1350,
+    "jobExp": 1050,
+    "zenyMin": 1100,
+    "zenyMax": 2000,
+    "speed": 2.6,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 607,
+        "rate": 0.35
+      },
+      {
+        "itemId": 714,
+        "rate": 0.2
+      },
+      {
+        "itemId": 2608,
+        "rate": 0.15
+      },
+      {
+        "itemId": 4020,
+        "rate": 0.18
+      }
+    ]
+  },
+  {
+    "id": 1086,
+    "aegisName": "GOLDEN_BUG",
+    "spriteKey": "goldenthiefbug",
+    "name": "Golden Thief Bug [MVP]",
+    "level": 35,
+    "size": "Large",
+    "element": "Fire",
+    "elementLevel": 2,
+    "race": "Insect",
+    "hp": 4600,
+    "atkMin": 98,
+    "atkMax": 142,
+    "def": 34,
+    "mdef": 45,
+    "flee": 38,
+    "hit": 50,
+    "baseExp": 2400,
+    "jobExp": 1850,
+    "zenyMin": 2200,
+    "zenyMax": 3800,
+    "speed": 2.7,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 714,
+        "rate": 0.35
+      },
+      {
+        "itemId": 607,
+        "rate": 0.5
+      },
+      {
+        "itemId": 1163,
+        "rate": 0.16
+      },
+      {
+        "itemId": 2102,
+        "rate": 0.22
+      },
+      {
+        "itemId": 4021,
+        "rate": 0.18
+      }
+    ]
+  },
+  {
+    "id": 1150,
+    "aegisName": "MOONLIGHT",
+    "spriteKey": "moonlight",
+    "name": "Moonlight Flower [MVP]",
+    "level": 38,
+    "size": "Medium",
+    "element": "Fire",
+    "elementLevel": 3,
+    "race": "Demon",
+    "hp": 5800,
+    "atkMin": 115,
+    "atkMax": 165,
+    "def": 30,
+    "mdef": 42,
+    "flee": 44,
+    "hit": 54,
+    "baseExp": 3200,
+    "jobExp": 2500,
+    "zenyMin": 2800,
+    "zenyMax": 4800,
+    "speed": 2.8,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 607,
+        "rate": 0.6
+      },
+      {
+        "itemId": 714,
+        "rate": 0.38
+      },
+      {
+        "itemId": 1616,
+        "rate": 0.18
+      },
+      {
+        "itemId": 2405,
+        "rate": 0.25
+      },
+      {
+        "itemId": 1516,
+        "rate": 0.15
+      }
+    ]
+  },
+  {
+    "id": 1039,
+    "aegisName": "BAPHOMET",
+    "spriteKey": "baphomet",
+    "name": "Baphomet [MVP]",
+    "level": 45,
+    "size": "Large",
+    "element": "Shadow",
+    "elementLevel": 3,
+    "race": "Demon",
+    "hp": 8200,
+    "atkMin": 140,
+    "atkMax": 205,
+    "def": 38,
+    "mdef": 40,
+    "flee": 46,
+    "hit": 58,
+    "baseExp": 4800,
+    "jobExp": 3700,
+    "zenyMin": 4000,
+    "zenyMax": 7000,
+    "speed": 2.8,
+    "aggressive": true,
+    "drops": [
+      {
+        "itemId": 607,
+        "rate": 0.75
+      },
+      {
+        "itemId": 714,
+        "rate": 0.48
+      },
+      {
+        "itemId": 1360,
+        "rate": 0.2
+      },
+      {
+        "itemId": 2316,
+        "rate": 0.2
+      },
+      {
+        "itemId": 4022,
+        "rate": 0.22
       }
     ]
   }

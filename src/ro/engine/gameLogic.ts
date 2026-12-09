@@ -32,6 +32,7 @@ export interface ActiveBuff {
   mdef?: number;
   flee?: number;
   crit?: number;
+  aspdBonus?: number;
 }
 
 export interface DerivedCharacterStats {
@@ -67,6 +68,9 @@ const SIZE_FIX_TABLE: Record<WeaponType, Record<MonsterSize, number>> = {
   Staff: { Small: 1.0, Medium: 1.0, Large: 1.0 },
   Bow: { Small: 1.0, Medium: 1.0, Large: 0.75 },
   Axe: { Small: 0.5, Medium: 0.75, Large: 1.0 },
+  Spear: { Small: 0.75, Medium: 0.75, Large: 1.0 },
+  Mace: { Small: 0.75, Medium: 1.0, Large: 1.0 },
+  Katar: { Small: 0.75, Medium: 1.0, Large: 0.75 },
 };
 
 export function getSizeFixMultiplier(
@@ -244,6 +248,7 @@ export function computeDerivedStats(
   let buffMdef = 0;
   let buffFlee = 0;
   let buffCrit = 0;
+  let buffAspd = 0;
   const now = Date.now();
   for (const b of activeBuffs) {
     if (b.expiresAt <= now) continue;
@@ -258,6 +263,7 @@ export function computeDerivedStats(
     buffMdef += b.mdef || 0;
     buffFlee += b.flee || 0;
     buffCrit += b.crit || 0;
+    buffAspd += b.aspdBonus || 0;
   }
 
   const totalStr = char.stats.str + bonuses.str;
@@ -298,7 +304,7 @@ export function computeDerivedStats(
   const flee = 100 + char.baseLevel + totalAgi + equipFlee + buffFlee + (cfg.mode === 'renewal' ? Math.floor(totalLuk / 5) : 0);
   const perfectDodge = 1 + Math.floor(totalLuk / 10);
   const crit = Math.min(80, 1 + Math.floor(totalLuk * 0.35) + equipCrit + buffCrit);
-  const aspd = Math.min(193, Math.round(150 + totalAgi * 0.45 + totalDex * 0.15));
+  const aspd = Math.min(193, Math.round(150 + totalAgi * 0.45 + totalDex * 0.15 + buffAspd));
   const attackDelayMs = Math.max(320, Math.round((200 - aspd) * 16));
 
   const maxWeight = 2000 + char.stats.str * 30;
@@ -796,5 +802,84 @@ export function compoundCardIntoSlot(
     updated,
     ok: true,
     message: `Compounded ${cardItem.name} into ${eqItem.name}!`,
+  };
+}
+
+export function getMonsterRespawnDelayMs(monster: MonsterDef): number {
+  if (monster.name.includes('[MVP]')) {
+    return 24000 + Math.round(Math.random() * 18000);
+  }
+  if (monster.name.includes('[Mini-Boss]')) {
+    return 15000 + Math.round(Math.random() * 13000);
+  }
+  return 6500 + Math.round(Math.random() * 11500);
+}
+
+export function pickSpacedSpawnPoint(opts: {
+  area: { minX: number; maxX: number; minY: number; maxY: number };
+  mapWidth: number;
+  mapHeight: number;
+  isWalkable: (tx: number, ty: number) => boolean;
+  occupied: Array<{ x: number; y: number }>;
+  avoid?: Array<{ x: number; y: number }>;
+  minMobSpacing?: number;
+  minAvoidSpacing?: number;
+}): { x: number; y: number } {
+  const minMobSq = (opts.minMobSpacing ?? 4.2) ** 2;
+  const minAvoidSq = (opts.minAvoidSpacing ?? 4.5) ** 2;
+  const avoid = opts.avoid || [];
+
+  const minX = Math.max(1, Math.min(opts.mapWidth - 2, opts.area.minX));
+  const maxX = Math.max(minX, Math.min(opts.mapWidth - 2, opts.area.maxX));
+  const minY = Math.max(1, Math.min(opts.mapHeight - 2, opts.area.minY));
+  const maxY = Math.max(minY, Math.min(opts.mapHeight - 2, opts.area.maxY));
+
+  let best: { x: number; y: number; score: number } | null = null;
+
+  const evaluateCandidate = (rx: number, ry: number): { x: number; y: number } | null => {
+    if (!opts.isWalkable(rx, ry)) return null;
+    const cx = rx + 0.5;
+    const cy = ry + 0.5;
+    let nearestMobSq = Infinity;
+    for (const o of opts.occupied) {
+      const dSq = (cx - o.x) ** 2 + (cy - o.y) ** 2;
+      if (dSq < nearestMobSq) nearestMobSq = dSq;
+    }
+    let nearestAvoidSq = Infinity;
+    for (const a of avoid) {
+      const dSq = (cx - a.x) ** 2 + (cy - a.y) ** 2;
+      if (dSq < nearestAvoidSq) nearestAvoidSq = dSq;
+    }
+
+    if (nearestMobSq >= minMobSq && nearestAvoidSq >= minAvoidSq) {
+      return { x: cx, y: cy };
+    }
+
+    const score = Math.min(nearestMobSq, minMobSq) + Math.min(nearestAvoidSq, minAvoidSq) * 0.7;
+    if (!best || score > best.score) {
+      best = { x: cx, y: cy, score };
+    }
+    return null;
+  };
+
+  for (let attempt = 0; attempt < 48; attempt++) {
+    const rx = minX + Math.floor(Math.random() * (maxX - minX + 1));
+    const ry = minY + Math.floor(Math.random() * (maxY - minY + 1));
+    const picked = evaluateCandidate(rx, ry);
+    if (picked) return picked;
+  }
+
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const rx = 2 + Math.floor(Math.random() * Math.max(1, opts.mapWidth - 4));
+    const ry = 2 + Math.floor(Math.random() * Math.max(1, opts.mapHeight - 4));
+    const picked = evaluateCandidate(rx, ry);
+    if (picked) return picked;
+  }
+
+  const fallback = best as { x: number; y: number; score: number } | null;
+  if (fallback) return { x: fallback.x, y: fallback.y };
+  return {
+    x: Math.floor((minX + maxX) / 2) + 0.5,
+    y: Math.floor((minY + maxY) / 2) + 0.5,
   };
 }
