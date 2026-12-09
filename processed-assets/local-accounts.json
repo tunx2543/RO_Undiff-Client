@@ -1,6 +1,13 @@
 {
   "serverMode": "pre-renewal",
-  "accounts": [],
+  "accounts": [
+    {
+      "id": "acc_1796784552709_14fd968d",
+      "username": "e2e_tester_1796784552685",
+      "passwordHash": "b2145d257ddec706765ceee753c97da1:43a3086816c52d4a3eeaaff95441884dd1193288bfcdb2d63e7c58e6b97e41c4bd7b62372988a85522cc8759490fece3b9caf27fd641c1c7221ce2d2077ffb6d",
+      "createdAt": "2026-12-09T02:49:12.794Z"
+    }
+  ],
   "characters": [
     {
       "id": "char_1796753027975_bof7q",
@@ -67,6 +74,74 @@
         "NV_FIRSTAID": 1
       },
       "updatedAt": "2026-12-08T18:15:37.488Z"
+    },
+    {
+      "id": "char_1796784552897_f703e3",
+      "accountId": "acc_1796784552709_14fd968d",
+      "slot": 0,
+      "name": "PoringHunter",
+      "job": "Novice",
+      "hairColor": "crimson",
+      "baseLevel": 1,
+      "baseExp": 0,
+      "jobLevel": 1,
+      "jobExp": 0,
+      "statPoints": 6,
+      "skillPoints": 1,
+      "stats": {
+        "str": 5,
+        "agi": 5,
+        "vit": 5,
+        "int": 5,
+        "dex": 5,
+        "luk": 5
+      },
+      "hp": 100,
+      "maxHp": 154,
+      "sp": 30,
+      "maxSp": 49,
+      "zeny": 150,
+      "mapId": "prt_fild08",
+      "saveMapId": "prontera",
+      "saveX": 18,
+      "saveY": 22,
+      "x": 25,
+      "y": 18,
+      "direction": 6,
+      "inventory": [
+        {
+          "itemId": 501,
+          "qty": 8
+        },
+        {
+          "itemId": 512,
+          "qty": 5
+        }
+      ],
+      "equipment": {
+        "weapon": 1201,
+        "armor": 2301,
+        "headgear": null,
+        "accessory": null
+      },
+      "equipmentRefine": {
+        "weapon": 0,
+        "armor": 0,
+        "headgear": 0,
+        "accessory": 0
+      },
+      "equipmentCards": {
+        "weapon": [],
+        "armor": [],
+        "headgear": [],
+        "accessory": []
+      },
+      "learnedSkills": {
+        "NV_FIRSTAID": 1
+      },
+      "quests": {},
+      "partyId": null,
+      "updatedAt": "2026-12-09T02:49:13.183Z"
     }
   ],
   "storageByAccount": {}

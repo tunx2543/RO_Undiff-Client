@@ -1,4 +1,4 @@
-import { getServerConfig } from '../serverConfig';
+import { getServerConfig } from '../serverConfig.ts';
 import type {
   CharacterData,
   CharacterStats,
@@ -15,7 +15,7 @@ import type {
   ServerMode,
   SkillDef,
   WeaponType,
-} from '../types';
+} from '../types.ts';
 
 export interface ActiveBuff {
   id: string;

@@ -5,7 +5,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { ServerWorldManager } from './src/ro/serverEngine';
+import { ServerWorldManager } from './src/ro/serverEngine.ts';
 import type {
   CharacterData,
   CharacterStats,
@@ -20,7 +20,7 @@ import type {
   QuestDef,
   ServerMode,
   SkillDef,
-} from './src/ro/types';
+} from './src/ro/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -437,6 +437,7 @@ function readProcessedJson<T>(relPath: string): T {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '4mb' }));
 
   const saveStore = loadSaveStore();
@@ -919,7 +920,7 @@ async function startServer() {
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.join(ROOT_DIR, 'dist');
     app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
+    app.get('/{*splat}', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {

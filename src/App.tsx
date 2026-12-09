@@ -1540,7 +1540,7 @@ export function App() {
       )}
 
       {screen === 'PLAYING' && activeChar && currentMap && (
-        <div className="relative h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
+        <div className="relative h-[100dvh] w-screen overflow-hidden bg-slate-950 text-slate-100">
           {/* Full-Viewport Isometric PixiJS Canvas */}
           <PixiWorldCanvas
             authoritativeOnline={authoritativeOnline}

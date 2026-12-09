@@ -841,6 +841,7 @@ export const PixiWorldCanvas: React.FC<PixiWorldCanvasProps> = ({
       pixiApp.canvas.style.display = 'block';
       pixiApp.canvas.style.width = '100%';
       pixiApp.canvas.style.height = '100%';
+      pixiApp.canvas.style.touchAction = 'none';
 
       const texCache = new Map<string, Texture>();
       const loadTex = async (key: string, fallbackUrl: string): Promise<Texture> => {
@@ -1835,5 +1836,5 @@ export const PixiWorldCanvas: React.FC<PixiWorldCanvasProps> = ({
     };
   }, [mapDef.id, customAssets, customGats]);
 
-  return <div ref={hostRef} className="h-full w-full select-none overflow-hidden bg-slate-950" />;
+  return <div ref={hostRef} className="h-full w-full touch-none select-none overflow-hidden bg-slate-950" />;
 };

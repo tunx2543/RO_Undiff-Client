@@ -13,8 +13,8 @@ import {
   promoteCharacterJob,
   removeItemFromInventory,
   updateQuestProgressOnKill,
-} from './engine/gameLogic';
-import { getServerConfig, toPublicServerConfig, type FullServerConfig } from './serverConfig';
+} from './engine/gameLogic.ts';
+import { getServerConfig, toPublicServerConfig, type FullServerConfig } from './serverConfig.ts';
 import type {
   ActiveBuffSnapshot,
   CharacterData,
@@ -35,7 +35,7 @@ import type {
   ServerConfigSnapshot,
   ServerMode,
   SkillDef,
-} from './types';
+} from './types.ts';
 
 export interface OnlinePlayerRuntime {
   socketId: string;
@@ -79,6 +79,7 @@ export class ServerWorldManager {
   private pendingCastByChar = new Map<string, ReturnType<typeof setTimeout>>();
   private parties = new Map<string, PartyState>();
   private dropSeq = 1;
+  private sink: ServerEventsSink;
 
   constructor(
     data: {
@@ -89,9 +90,10 @@ export class ServerWorldManager {
       maps: MapDef[];
       quests: QuestDef[];
     },
-    private sink: ServerEventsSink,
+    sink: ServerEventsSink,
     initialMode: ServerMode = 'pre-renewal'
   ) {
+    this.sink = sink;
     this.config = getServerConfig(initialMode);
     for (const it of data.items) this.itemsById.set(it.id, it);
     for (const m of data.monsters) this.monstersById.set(m.id, m);

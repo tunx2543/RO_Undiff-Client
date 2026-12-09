@@ -1,4 +1,4 @@
-import type { ServerConfigSnapshot, ServerMode } from './types';
+import type { ServerConfigSnapshot, ServerMode } from './types.ts';
 
 export interface FullServerConfig extends ServerConfigSnapshot {
   rateLimits: {
